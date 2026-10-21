@@ -19,6 +19,9 @@
   --accent-amber-subtle: rgba(230, 138, 0, 0.10);
   --accent-amber-border: rgba(230, 138, 0, 0.40);
   --accent-amber-glow:   rgba(230, 138, 0, 0.25);
+  --danger:              #DC2626;
+  --danger-subtle:       rgba(220, 38, 38, 0.10);
+  --danger-border:       rgba(220, 38, 38, 0.40);
 
   --dot-color:        rgba(0, 0, 0, 0.06);
 
@@ -45,6 +48,9 @@
   --accent-amber-subtle: rgba(254, 157, 1, 0.12);
   --accent-amber-border: rgba(254, 157, 1, 0.50);
   --accent-amber-glow:   rgba(254, 157, 1, 0.35);
+  --danger:              #EF4444;
+  --danger-subtle:       rgba(239, 68, 68, 0.12);
+  --danger-border:       rgba(239, 68, 68, 0.50);
 
   --dot-color:        rgba(255, 255, 255, 0.08);
 }

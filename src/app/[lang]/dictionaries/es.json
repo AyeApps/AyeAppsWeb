@@ -179,6 +179,46 @@
       "whatsapp_btn": "Enviar Mensaje",
       "location_label": "Ubicación",
       "location_val": "Querétaro, Qro. México"
+    },
+    "form": {
+      "title": "Cuéntanos sobre tu proyecto",
+      "sub": "Respondemos en menos de 24 horas hábiles.",
+      "name_label": "Nombre",
+      "name_placeholder": "Tu nombre",
+      "email_label": "Correo electrónico",
+      "email_placeholder": "tu@empresa.com",
+      "company_label": "Empresa",
+      "company_placeholder": "Nombre de tu empresa",
+      "optional_tag": "opcional",
+      "type_label": "Tipo de proyecto",
+      "type_options": {
+        "web": "Plataforma web",
+        "mobile": "App móvil (iOS)",
+        "cloud": "Cloud / Backend",
+        "ai": "Integración con IA",
+        "other": "Otro"
+      },
+      "budget_label": "Presupuesto aproximado",
+      "budget_options": {
+        "unknown": "Aún no lo sé",
+        "small": "Menos de $50,000 MXN",
+        "medium": "$50,000 – $150,000 MXN",
+        "large": "Más de $150,000 MXN"
+      },
+      "message_label": "Mensaje",
+      "message_placeholder": "Describe tu idea, objetivos y plazos.",
+      "submit": "Enviar mensaje",
+      "sending": "Enviando…",
+      "success_title": "Mensaje enviado",
+      "success_text": "Gracias. Te responderemos pronto al correo que nos diste.",
+      "send_another": "Enviar otro mensaje",
+      "error_text": "No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos por correo o WhatsApp.",
+      "unavailable_text": "El formulario no está disponible por ahora. Escríbenos por correo o WhatsApp.",
+      "error_required": "Este campo es obligatorio.",
+      "error_email": "Ingresa un correo válido.",
+      "error_message_short": "Cuéntanos un poco más (mínimo 20 caracteres).",
+      "privacy_note": "Solo usamos tus datos para responder a tu solicitud.",
+      "channels_title": "¿Prefieres hablar directo?"
     }
   },
   "footer": {

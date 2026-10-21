@@ -73,6 +73,9 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 
 # API de autenticación y cuentas (opcional para integraciones)
 NEXT_PUBLIC_AUTH_API=http://localhost:8000/api/v1
+
+# Access key pública de Web3Forms para el formulario de contacto, se inyecta en tiempo de build y también debe estar en las variables de build de Cloudflare
+NEXT_PUBLIC_WEB3FORMS_KEY=tu-access-key-aqui
 ```
 
 ---

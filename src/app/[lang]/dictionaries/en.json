@@ -179,6 +179,46 @@
       "whatsapp_btn": "Send Message",
       "location_label": "Location",
       "location_val": "Querétaro, Qro. Mexico"
+    },
+    "form": {
+      "title": "Tell us about your project",
+      "sub": "We reply within 24 business hours.",
+      "name_label": "Name",
+      "name_placeholder": "Your name",
+      "email_label": "Email",
+      "email_placeholder": "you@company.com",
+      "company_label": "Company",
+      "company_placeholder": "Your company name",
+      "optional_tag": "optional",
+      "type_label": "Project type",
+      "type_options": {
+        "web": "Web platform",
+        "mobile": "Mobile app (iOS)",
+        "cloud": "Cloud / Backend",
+        "ai": "AI integration",
+        "other": "Other"
+      },
+      "budget_label": "Approximate budget",
+      "budget_options": {
+        "unknown": "Not sure yet",
+        "small": "Under $3,000 USD",
+        "medium": "$3,000 – $8,000 USD",
+        "large": "Over $8,000 USD"
+      },
+      "message_label": "Message",
+      "message_placeholder": "Describe your idea, goals and timeline.",
+      "submit": "Send message",
+      "sending": "Sending…",
+      "success_title": "Message sent",
+      "success_text": "Thanks. We'll reply soon to the email you provided.",
+      "send_another": "Send another message",
+      "error_text": "We couldn't send your message. Try again or reach us by email or WhatsApp.",
+      "unavailable_text": "The form is unavailable right now. Reach us by email or WhatsApp.",
+      "error_required": "This field is required.",
+      "error_email": "Enter a valid email.",
+      "error_message_short": "Tell us a bit more (at least 20 characters).",
+      "privacy_note": "We only use your data to reply to your request.",
+      "channels_title": "Prefer to talk directly?"
     }
   },
   "footer": {
