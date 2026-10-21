@@ -1,11 +1,11 @@
 {
     "schema_version": 1,
-    "commit": "774e9cf5df669e4447402c984b651ef4e21b03b7",
-    "indexed_at": "2026-10-21T02:40:52Z",
+    "commit": "0c49b512b156a67bd346e0c9249e87c30e192d4a",
+    "indexed_at": "2026-10-21T16:06:52Z",
     "project": "Users-alberto24dev-tech-code-aye-ayeappsweb",
-    "nodes": 504,
-    "edges": 682,
-    "original_size": 2555904,
-    "compressed_size": 322342,
+    "nodes": 514,
+    "edges": 756,
+    "original_size": 2621440,
+    "compressed_size": 346261,
     "compression_level": 3
 }
