@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect, useLayoutEffect } from 'react'
 import { Loader2, Check, ChevronDown } from 'lucide-react'
 
 export type ContactFormDict = {
@@ -24,9 +24,11 @@ export type ContactFormDict = {
   budget_label: string
   budget_options: {
     unknown: string
-    small: string
-    medium: string
-    large: string
+    xs: string
+    sm: string
+    md: string
+    lg: string
+    xl: string
   }
   message_label: string
   message_placeholder: string
@@ -50,7 +52,7 @@ export interface ContactFormProps {
 }
 
 type ProjectTypeKey = 'web' | 'mobile' | 'cloud' | 'ai' | 'other'
-type BudgetKey = 'unknown' | 'small' | 'medium' | 'large'
+type BudgetKey = 'unknown' | 'xs' | 'sm' | 'md' | 'lg' | 'xl'
 
 export default function ContactForm({ dict, lang = 'es' }: ContactFormProps) {
   const [formData, setFormData] = useState({
@@ -66,6 +68,17 @@ export default function ContactForm({ dict, lang = 'es' }: ContactFormProps) {
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
   const [hasAttemptedSubmit, setHasAttemptedSubmit] = useState(false)
+  const [isExiting, setIsExiting] = useState(false)
+  const [hasReturned, setHasReturned] = useState(false)
+  const [errorCount, setErrorCount] = useState(0)
+
+  const containerRef = useRef<HTMLDivElement>(null)
+  const formRef = useRef<HTMLFormElement>(null)
+  const successTitleRef = useRef<HTMLHeadingElement>(null)
+  const exitTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const heightTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const rafIdRef = useRef<number | null>(null)
+  const prevStatusRef = useRef(status)
 
   const nameInputRef = useRef<HTMLInputElement>(null)
   const emailInputRef = useRef<HTMLInputElement>(null)
@@ -74,6 +87,126 @@ export default function ContactForm({ dict, lang = 'es' }: ContactFormProps) {
 
   const apiKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY
   const isUnavailable = !apiKey || apiKey.trim() === ''
+
+  const clearHeightTransition = () => {
+    if (rafIdRef.current !== null) {
+      cancelAnimationFrame(rafIdRef.current)
+      rafIdRef.current = null
+    }
+    if (heightTimeoutRef.current !== null) {
+      clearTimeout(heightTimeoutRef.current)
+      heightTimeoutRef.current = null
+    }
+  }
+
+  const clearHeight = () => {
+    clearHeightTransition()
+    if (containerRef.current) {
+      containerRef.current.style.height = ''
+      containerRef.current.style.overflow = ''
+    }
+  }
+
+  useEffect(() => {
+    return () => {
+      if (exitTimeoutRef.current) {
+        clearTimeout(exitTimeoutRef.current)
+      }
+      clearHeightTransition()
+    }
+  }, [])
+
+  useEffect(() => {
+    if (status === 'success') {
+      successTitleRef.current?.focus({ preventScroll: true })
+    }
+  }, [status])
+
+  useLayoutEffect(() => {
+    if (prevStatusRef.current === status) {
+      return
+    }
+    const prevStatus = prevStatusRef.current
+    prevStatusRef.current = status
+
+    const isTransitionBetweenFormAndSuccess =
+      (prevStatus !== 'success' && status === 'success') ||
+      (prevStatus === 'success' && status === 'idle')
+
+    if (!isTransitionBetweenFormAndSuccess) {
+      return
+    }
+
+    const isReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (isReducedMotion) {
+      if (containerRef.current) {
+        containerRef.current.style.height = ''
+        containerRef.current.style.overflow = ''
+      }
+      return
+    }
+
+    if (containerRef.current) {
+      const content = containerRef.current.firstElementChild as HTMLElement | null
+      const targetHeight = content ? content.scrollHeight : containerRef.current.scrollHeight
+
+      rafIdRef.current = requestAnimationFrame(() => {
+        if (containerRef.current) {
+          containerRef.current.style.height = `${targetHeight}px`
+        }
+        rafIdRef.current = null
+      })
+
+      if (heightTimeoutRef.current !== null) {
+        clearTimeout(heightTimeoutRef.current)
+      }
+      heightTimeoutRef.current = setTimeout(() => {
+        clearHeight()
+      }, 500)
+    }
+  }, [status])
+
+  const handleTransitionEnd = (e: React.TransitionEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget && e.propertyName === 'height') {
+      clearHeight()
+    }
+  }
+
+  const transitionToSuccess = () => {
+    if (exitTimeoutRef.current) {
+      clearTimeout(exitTimeoutRef.current)
+      exitTimeoutRef.current = null
+    }
+    clearHeightTransition()
+    const isReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (containerRef.current && !isReducedMotion) {
+      containerRef.current.style.height = `${containerRef.current.offsetHeight}px`
+      containerRef.current.style.overflow = 'hidden'
+    }
+    setStatus('success')
+  }
+
+  const triggerSuccessTransition = () => {
+    setIsExiting(true)
+
+    if (exitTimeoutRef.current) {
+      clearTimeout(exitTimeoutRef.current)
+    }
+    exitTimeoutRef.current = setTimeout(() => {
+      transitionToSuccess()
+    }, 250)
+  }
+
+  const handleAnimationEnd = (e: React.AnimationEvent<HTMLFormElement>) => {
+    if (e.animationName === 'panel-out') {
+      transitionToSuccess()
+    }
+  }
 
   const validateField = (field: string, value: string) => {
     switch (field) {
@@ -153,7 +286,7 @@ export default function ContactForm({ dict, lang = 'es' }: ContactFormProps) {
 
     // Honeypot anti-spam check
     if (formData.botcheck) {
-      setStatus('success')
+      triggerSuccessTransition()
       return
     }
 
@@ -189,16 +322,30 @@ export default function ContactForm({ dict, lang = 'es' }: ContactFormProps) {
 
       const data = await res.json().catch(() => null)
       if (res.ok && data?.success === true) {
-        setStatus('success')
+        triggerSuccessTransition()
       } else {
+        setErrorCount((prev) => prev + 1)
         setStatus('error')
       }
     } catch {
+      setErrorCount((prev) => prev + 1)
       setStatus('error')
     }
   }
 
   const handleReset = () => {
+    if (exitTimeoutRef.current) {
+      clearTimeout(exitTimeoutRef.current)
+      exitTimeoutRef.current = null
+    }
+    clearHeightTransition()
+    const isReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (containerRef.current && !isReducedMotion) {
+      containerRef.current.style.height = `${containerRef.current.offsetHeight}px`
+      containerRef.current.style.overflow = 'hidden'
+    }
     setFormData({
       name: '',
       email: '',
@@ -210,37 +357,57 @@ export default function ContactForm({ dict, lang = 'es' }: ContactFormProps) {
     })
     setErrors({})
     setHasAttemptedSubmit(false)
+    setIsExiting(false)
+    setHasReturned(true)
     setStatus('idle')
   }
 
-  if (status === 'success') {
-    return (
-      <div
-        role="status"
-        className="p-8 sm:p-10 rounded-xs border border-[var(--border)] bg-[var(--surface)] text-center flex flex-col items-center justify-center space-y-4"
-      >
-        <div className="w-12 h-12 rounded-xs bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center">
-          <Check className="w-6 h-6 text-emerald-500" />
-        </div>
-        <h4 className="text-xl font-bold text-[var(--foreground)] tracking-tight">
-          {dict.success_title}
-        </h4>
-        <p className="text-sm text-[var(--muted)] max-w-md leading-relaxed">
-          {dict.success_text}
-        </p>
-        <button
-          type="button"
-          onClick={handleReset}
-          className="btn-press mt-4 px-6 py-3 rounded-xs font-semibold text-xs uppercase tracking-[0.14em] bg-[var(--foreground)] hover:bg-[var(--accent-amber)] text-[var(--foreground-inv)] hover:text-black transition-colors cursor-pointer disabled:hover:bg-[var(--foreground)] disabled:hover:text-[var(--foreground-inv)]"
-        >
-          {dict.send_another}
-        </button>
-      </div>
-    )
-  }
-
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-6">
+    <div
+      ref={containerRef}
+      onTransitionEnd={handleTransitionEnd}
+      className="height-morph"
+    >
+      {status === 'success' ? (
+        <div
+          role="status"
+          className="panel-enter p-8 sm:p-10 rounded-xs border border-[var(--border)] bg-[var(--surface)] text-center flex flex-col items-center justify-center space-y-4"
+        >
+          <div className="relative">
+            <span
+              aria-hidden="true"
+              className="success-ring absolute inset-0 rounded-xs border border-emerald-500/40"
+            />
+            <div className="success-badge-pop w-12 h-12 rounded-xs bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center">
+              <Check className="success-check-draw w-6 h-6 text-emerald-500" />
+            </div>
+          </div>
+          <h4
+            ref={successTitleRef}
+            tabIndex={-1}
+            className="stagger-1 outline-none text-xl font-bold text-[var(--foreground)] tracking-tight"
+          >
+            {dict.success_title}
+          </h4>
+          <p className="stagger-2 text-sm text-[var(--muted)] max-w-md leading-relaxed">
+            {dict.success_text}
+          </p>
+          <button
+            type="button"
+            onClick={handleReset}
+            className="stagger-3 btn-press mt-4 px-6 py-3 rounded-xs font-semibold text-xs uppercase tracking-[0.14em] bg-[var(--foreground)] hover:bg-[var(--accent-amber)] text-[var(--foreground-inv)] hover:text-black transition-colors cursor-pointer disabled:hover:bg-[var(--foreground)] disabled:hover:text-[var(--foreground-inv)]"
+          >
+            {dict.send_another}
+          </button>
+        </div>
+      ) : (
+        <form
+          ref={formRef}
+          onSubmit={handleSubmit}
+          onAnimationEnd={handleAnimationEnd}
+          noValidate
+          className={`space-y-6 ${isExiting ? 'panel-exit' : hasReturned ? 'panel-enter' : ''}`}
+        >
       {/* Honeypot hidden input */}
       <div className="sr-only" aria-hidden="true">
         <label htmlFor="contact-botcheck">Don&apos;t check this</label>
@@ -265,8 +432,9 @@ export default function ContactForm({ dict, lang = 'es' }: ContactFormProps) {
         </div>
       ) : status === 'error' ? (
         <div
+          key={errorCount}
           role="alert"
-          className="p-3.5 rounded-xs bg-[var(--danger-subtle)] border border-[var(--danger-border)] text-[var(--danger)] text-xs sm:text-sm leading-relaxed"
+          className="error-shake p-3.5 rounded-xs bg-[var(--danger-subtle)] border border-[var(--danger-border)] text-[var(--danger)] text-xs sm:text-sm leading-relaxed"
         >
           {dict.error_text}
         </div>
@@ -297,7 +465,7 @@ export default function ContactForm({ dict, lang = 'es' }: ContactFormProps) {
             } hover:border-[var(--border-strong)] focus:border-[var(--accent-amber)] focus:outline-none text-[var(--foreground)] placeholder:text-[var(--muted)] rounded-xs min-h-[44px] text-sm px-3.5 py-2.5 transition-colors`}
           />
           {errors.name && (
-            <p id="contact-name-error" className="text-xs text-[var(--danger)] mt-1.5 font-mono">
+            <p id="contact-name-error" className="field-error-enter text-xs text-[var(--danger)] mt-1.5 font-mono">
               {errors.name}
             </p>
           )}
@@ -326,7 +494,7 @@ export default function ContactForm({ dict, lang = 'es' }: ContactFormProps) {
             } hover:border-[var(--border-strong)] focus:border-[var(--accent-amber)] focus:outline-none text-[var(--foreground)] placeholder:text-[var(--muted)] rounded-xs min-h-[44px] text-sm px-3.5 py-2.5 transition-colors`}
           />
           {errors.email && (
-            <p id="contact-email-error" className="text-xs text-[var(--danger)] mt-1.5 font-mono">
+            <p id="contact-email-error" className="field-error-enter text-xs text-[var(--danger)] mt-1.5 font-mono">
               {errors.email}
             </p>
           )}
@@ -393,7 +561,7 @@ export default function ContactForm({ dict, lang = 'es' }: ContactFormProps) {
           })}
         </div>
         {errors.type && (
-          <p id="contact-type-error" className="text-xs text-[var(--danger)] mt-1.5 font-mono">
+          <p id="contact-type-error" className="field-error-enter text-xs text-[var(--danger)] mt-1.5 font-mono">
             {errors.type}
           </p>
         )}
@@ -449,7 +617,7 @@ export default function ContactForm({ dict, lang = 'es' }: ContactFormProps) {
           } hover:border-[var(--border-strong)] focus:border-[var(--accent-amber)] focus:outline-none text-[var(--foreground)] placeholder:text-[var(--muted)] rounded-xs min-h-[110px] text-sm px-3.5 py-2.5 transition-colors resize-y`}
         />
         {errors.message && (
-          <p id="contact-message-error" className="text-xs text-[var(--danger)] mt-1.5 font-mono">
+          <p id="contact-message-error" className="field-error-enter text-xs text-[var(--danger)] mt-1.5 font-mono">
             {errors.message}
           </p>
         )}
@@ -460,21 +628,34 @@ export default function ContactForm({ dict, lang = 'es' }: ContactFormProps) {
         <button
           type="submit"
           disabled={isUnavailable || status === 'sending'}
-          className="btn-press w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xs font-semibold text-xs uppercase tracking-[0.14em] bg-[var(--foreground)] hover:bg-[var(--accent-amber)] text-[var(--foreground-inv)] hover:text-black transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer disabled:hover:bg-[var(--foreground)] disabled:hover:text-[var(--foreground-inv)]"
+          className="btn-press w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-xs font-semibold text-xs uppercase tracking-[0.14em] bg-[var(--foreground)] hover:bg-[var(--accent-amber)] text-[var(--foreground-inv)] hover:text-black transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer disabled:hover:bg-[var(--foreground)] disabled:hover:text-[var(--foreground-inv)]"
         >
-          {status === 'sending' ? (
-            <>
+          <span className="grid grid-cols-1 grid-rows-1 items-center">
+            <span
+              className={`col-start-1 row-start-1 justify-self-center ${
+                status === 'sending' ? 'invisible' : ''
+              }`}
+              aria-hidden={status === 'sending' ? 'true' : undefined}
+            >
+              {dict.submit}
+            </span>
+            <span
+              className={`col-start-1 row-start-1 justify-self-center inline-flex items-center gap-2 ${
+                status !== 'sending' ? 'invisible' : ''
+              }`}
+              aria-hidden={status !== 'sending' ? 'true' : undefined}
+            >
               <Loader2 className="w-4 h-4 animate-spin" />
               <span>{dict.sending}</span>
-            </>
-          ) : (
-            <span>{dict.submit}</span>
-          )}
+            </span>
+          </span>
         </button>
         <p className="text-[11px] text-[var(--muted)]">
           {dict.privacy_note}
         </p>
       </div>
     </form>
+      )}
+    </div>
   )
 }

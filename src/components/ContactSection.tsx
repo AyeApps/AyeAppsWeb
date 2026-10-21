@@ -43,34 +43,20 @@ export default function ContactSection({ dict, lang = 'es' }: { dict: Dict; lang
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="py-28 px-4 sm:px-6 bg-[var(--surface)] dot-pattern"
+      className="py-28 px-4 sm:px-6 bg-[var(--surface)] scroll-mt-16"
     >
       <div className="max-w-6xl mx-auto">
         <ScrollReveal>
-          {/* Header */}
-          <div className="text-center mb-16">
-            <p className="geo-badge text-xs font-medium tracking-[0.18em] uppercase text-[var(--muted)] mb-4 justify-center">
-              {c.badge}
-            </p>
-            <h2
-              id="contact-heading"
-              className="text-3xl sm:text-4xl md:text-5xl font-bold text-[var(--foreground)] tracking-tight mb-4"
-              style={{ textWrap: 'balance' } as React.CSSProperties}
-            >
-              {c.title}
-            </h2>
-            <p className="text-sm sm:text-base text-[var(--muted)] max-w-[540px] mx-auto leading-relaxed">
-              {c.sub}
-            </p>
-          </div>
-
           {/* Form & Direct Channels Grid (1 col on mobile, 5 cols on lg) */}
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
             {/* Left Column: Form Panel (3 cols) */}
             <div className="lg:col-span-3 bracket-corners border border-[var(--border-strong)] bg-[var(--surface-raised)] p-8 sm:p-12 shadow-sm relative overflow-hidden">
-              <h3 className="text-xl sm:text-2xl font-bold text-[var(--foreground)] tracking-tight mb-2">
+              <h2
+                id="contact-heading"
+                className="text-xl sm:text-2xl font-bold text-[var(--foreground)] tracking-tight mb-2"
+              >
                 {c.form.title}
-              </h3>
+              </h2>
               <p className="text-xs sm:text-sm text-[var(--muted)] mb-8 leading-relaxed">
                 {c.form.sub}
               </p>
@@ -108,7 +94,7 @@ export default function ContactSection({ dict, lang = 'es' }: { dict: Dict; lang
               <div className="grid grid-cols-1 gap-4 mb-8">
                 {/* WhatsApp Direct */}
                 <a
-                  href="https://wa.me/524423522387"
+                  href="https://wa.me/524421071561"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-press p-5 rounded-xs border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent-amber-border)] flex items-center justify-between group min-h-[72px]"

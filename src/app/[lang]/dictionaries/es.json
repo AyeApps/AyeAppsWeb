@@ -173,9 +173,9 @@
     "under_construction_text": "Para asegurar un análisis técnico riguroso de tu proyecto desde el primer día, te conectas directamente con nuestro equipo de ingeniería:",
     "channels": {
       "email_label": "Correo Electrónico",
-      "email_val": "alberto@contact.ayeapps.com",
+      "email_val": "contact@ayeapps.com",
       "whatsapp_label": "WhatsApp Directo",
-      "whatsapp_val": "+52 (442) 352-2387",
+      "whatsapp_val": "+52 (442) 107-1561",
       "whatsapp_btn": "Enviar Mensaje",
       "location_label": "Ubicación",
       "location_val": "Querétaro, Qro. México"
@@ -201,9 +201,11 @@
       "budget_label": "Presupuesto aproximado",
       "budget_options": {
         "unknown": "Aún no lo sé",
-        "small": "Menos de $50,000 MXN",
-        "medium": "$50,000 – $150,000 MXN",
-        "large": "Más de $150,000 MXN"
+        "xs": "Menos de $15,000 MXN",
+        "sm": "$15,000 – $30,000 MXN",
+        "md": "$30,000 – $50,000 MXN",
+        "lg": "$50,000 – $150,000 MXN",
+        "xl": "Más de $150,000 MXN"
       },
       "message_label": "Mensaje",
       "message_placeholder": "Describe tu idea, objetivos y plazos.",

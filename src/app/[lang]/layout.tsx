@@ -44,16 +44,16 @@ export default async function LangLayout({
     contactPoint: [
       {
         '@type': 'ContactPoint',
-        email: 'alberto@contact.ayeapps.com',
-        telephone: '+52-442-352-2387',
+        email: 'contact@ayeapps.com',
+        telephone: '+52-442-107-1561',
         contactType: 'customer support',
         areaServed: ['MX', 'US', 'ES', 'Global'],
         availableLanguage: ['Spanish', 'English'],
       },
       {
         '@type': 'ContactPoint',
-        email: 'alberto@contact.ayeapps.com',
-        telephone: '+52-442-352-2387',
+        email: 'contact@ayeapps.com',
+        telephone: '+52-442-107-1561',
         contactType: 'technical support',
         areaServed: ['MX', 'US', 'ES', 'Global'],
         availableLanguage: ['Spanish', 'English'],

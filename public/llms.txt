@@ -21,4 +21,4 @@
 - Móvil: React Native + Expo SDK 57 (Continuous Native Generation) y SwiftUI 6 nativo en iOS y macOS.
 - Seguridad: JWT (HS256), validación rigurosa con Pydantic y TypeScript, rate limiting y aislamiento por usuario.
 - Ubicación: Querétaro, Qro. México.
-- Contacto Directo: alberto@contact.ayeapps.com | WhatsApp: +52 (442) 352-2387 | https://ayeapps.com
+- Contacto Directo: contact@ayeapps.com | WhatsApp: +52 (442) 107-1561 | https://ayeapps.com
