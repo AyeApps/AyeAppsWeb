@@ -7,7 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://ayeapps.com'
   const currentDate = new Date()
 
-  const staticPages = ['', '/services', '/portfolio', '/stack', '/contact']
+  const staticPages = ['', '/services', '/portfolio', '/stack', '/contact', '/kitchen', '/kitchen/privacy']
   const languages = ['es', 'en']
 
   const routes: MetadataRoute.Sitemap = []
