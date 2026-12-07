@@ -1,0 +1,250 @@
+// Se llenará con https://apps.apple.com/mx/app/id6828682144 cuando Apple apruebe la app.
+export const appStoreUrl: string | null = null
+
+export type KitchenIcon = 'calculator' | 'clipboard' | 'wallet' | 'package' | 'wifi' | 'cloud' | 'camera'
+
+export interface KitchenCopy {
+  meta: { title: string; description: string }
+  hero: {
+    tag: string
+    title: string
+    sub: string
+    ctaSoon: string
+    ctaDownload: string
+    secondary: string
+    note: string
+  }
+  phone: {
+    alt: string
+    recipe: string
+    yields: string
+    cost: string
+    perServing: string
+    suggest: string
+    profit: string
+    ingredients: string[]
+  }
+  features: {
+    title: string
+    items: { icon: KitchenIcon; title: string; bullets: string[] }[]
+  }
+  strip: {
+    title: string
+    items: { icon: KitchenIcon; title: string; text: string }[]
+  }
+  faq: {
+    title: string
+    items: { q: string; a: string }[]
+    contactQ: string
+    contactBefore: string
+    contactMiddle: string
+    contactWhatsapp: string
+    contactAfter: string
+  }
+  closing: { title: string; privacy: string; support: string; contact: string }
+}
+
+export const kitchen: Record<'es' | 'en', KitchenCopy> = {
+  es: {
+    meta: {
+      title: 'AyeKitchen — Costos y pedidos para reposteras',
+      description:
+        'Saca el costo real de tus recetas con los precios de tus tiendas, descubre cuánto cobrar y lleva tus pedidos en un solo lugar. App gratis para iPhone.',
+    },
+    hero: {
+      tag: 'App para iPhone · Para reposteras',
+      title: 'Cuánto te cuesta de verdad cada pastel.',
+      sub: 'Saca el costo real de tus recetas con los precios de tus tiendas, descubre cuánto cobrar para que te quede ganancia y lleva tus pedidos en un solo lugar.',
+      ctaSoon: 'Muy pronto en el App Store',
+      ctaDownload: 'Descargar en el App Store',
+      secondary: 'Ver cómo funciona',
+      note: 'Gratis · Funciona sin internet · Hecha en Querétaro',
+    },
+    phone: {
+      alt: 'Ejemplo de la pantalla de costo de una receta',
+      recipe: 'Pastel de chocolate',
+      yields: 'Rinde 12 porciones',
+      cost: 'Te cuesta $182.40',
+      perServing: 'Por porción $15.20',
+      suggest: 'Te sugerimos cobrar $420',
+      profit: 'Te quedan $237.60 de ganancia',
+      ingredients: ['Harina · 375 g · $9.40', 'Cacao · 80 g · $28.00', 'Mantequilla · 225 g · $61.50'],
+    },
+    features: {
+      title: 'Todo lo de tu negocio, en tu teléfono.',
+      items: [
+        {
+          icon: 'calculator',
+          title: 'Costea tus recetas',
+          bullets: [
+            'Tus ingredientes con su marca, tienda y precio real.',
+            'Escribe en tazas y cucharadas; la app convierte sola.',
+            'Costo por receta, por porción y por pieza.',
+          ],
+        },
+        {
+          icon: 'clipboard',
+          title: 'Lleva tus pedidos',
+          bullets: [
+            'Fecha y hora de entrega, cliente y anticipo.',
+            'Pendiente, en proceso, entregado.',
+            'Cuántas tandas necesitas para cada pedido.',
+          ],
+        },
+        {
+          icon: 'wallet',
+          title: 'Tu dinero en orden',
+          bullets: ['Lo que ya cobraste y lo que te deben.', 'Tus gastos del mes.', 'Cuánto ganas en cada pedido.'],
+        },
+        {
+          icon: 'package',
+          title: 'Inventario y compras',
+          bullets: [
+            'Lo que tienes en tu alacena, con aviso cuando se acaba.',
+            'Lista de compras a partir de tus pedidos.',
+            'En qué tienda te sale más barato.',
+          ],
+        },
+      ],
+    },
+    strip: {
+      title: 'Hecha para la cocina',
+      items: [
+        { icon: 'wifi', title: 'Funciona sin internet', text: 'Todo se guarda y se calcula en tu teléfono.' },
+        { icon: 'cloud', title: 'Respaldo automático', text: 'Tu información se respalda sola en tu cuenta Aye.' },
+        { icon: 'camera', title: 'Fotos de referencia', text: 'Guarda cómo queda una receta o el empaque de una marca.' },
+      ],
+    },
+    faq: {
+      title: 'Preguntas frecuentes',
+      items: [
+        { q: '¿Cuánto cuesta?', a: 'AyeKitchen es gratis.' },
+        {
+          q: '¿Necesito internet?',
+          a: 'Solo para entrar la primera vez. Después todo funciona sin conexión, y tu respaldo se envía cuando vuelve el internet.',
+        },
+        {
+          q: '¿Dónde se guarda mi información?',
+          a: 'En tu teléfono. Además, la app guarda un respaldo automático en tu cuenta Aye para que no pierdas nada si cambias de teléfono.',
+        },
+        { q: '¿Funciona en Android?', a: 'Por ahora solo en iPhone.' },
+        {
+          q: '¿Cómo borro mis datos o mi cuenta?',
+          a: 'En la app, toca el ícono de tu cuenta en Inicio. Ahí puedes borrar tus datos de AyeKitchen o eliminar tu cuenta Aye por completo.',
+        },
+      ],
+      contactQ: 'Tengo un problema o una idea',
+      contactBefore: 'Escríbenos a ',
+      contactMiddle: ' o por ',
+      contactWhatsapp: 'WhatsApp',
+      contactAfter: ' y te respondemos en menos de 24 horas.',
+    },
+    closing: {
+      title: 'Haz tus cuentas en minutos, no en una libreta.',
+      privacy: 'Aviso de privacidad',
+      support: 'Soporte',
+      contact: 'Contacto',
+    },
+  },
+  en: {
+    meta: {
+      title: 'AyeKitchen — Costs and orders for home bakers',
+      description:
+        'Get the real cost of your recipes with your own store prices, find out what to charge, and keep your orders in one place. Free iPhone app.',
+    },
+    hero: {
+      tag: 'iPhone app · For home bakers',
+      title: 'What each cake really costs you.',
+      sub: 'Get the real cost of your recipes using your stores’ prices, find out what to charge so you make a profit, and keep your orders in one place.',
+      ctaSoon: 'Coming soon to the App Store',
+      ctaDownload: 'Download on the App Store',
+      secondary: 'See how it works',
+      note: 'Free · Works offline · Made in Querétaro',
+    },
+    phone: {
+      alt: 'Example of a recipe cost screen',
+      recipe: 'Chocolate cake',
+      yields: 'Makes 12 servings',
+      cost: 'Costs you $182.40',
+      perServing: 'Per serving $15.20',
+      suggest: 'We suggest charging $420',
+      profit: 'You keep $237.60 in profit',
+      ingredients: ['Flour · 375 g · $9.40', 'Cocoa · 80 g · $28.00', 'Butter · 225 g · $61.50'],
+    },
+    features: {
+      title: 'Your whole business, on your phone.',
+      items: [
+        {
+          icon: 'calculator',
+          title: 'Cost your recipes',
+          bullets: [
+            'Your ingredients with their brand, store and real price.',
+            'Write in cups and spoonfuls; the app converts on its own.',
+            'Cost per recipe, per serving and per piece.',
+          ],
+        },
+        {
+          icon: 'clipboard',
+          title: 'Track your orders',
+          bullets: [
+            'Delivery date and time, customer and deposit.',
+            'Pending, in progress, delivered.',
+            'How many batches you need for each order.',
+          ],
+        },
+        {
+          icon: 'wallet',
+          title: 'Your money, in order',
+          bullets: ['What you have already collected and what you are owed.', 'Your expenses for the month.', 'How much you earn on each order.'],
+        },
+        {
+          icon: 'package',
+          title: 'Inventory and shopping',
+          bullets: [
+            'What is in your pantry, with an alert when it runs out.',
+            'A shopping list built from your orders.',
+            'Which store is cheapest for each item.',
+          ],
+        },
+      ],
+    },
+    strip: {
+      title: 'Made for the kitchen',
+      items: [
+        { icon: 'wifi', title: 'Works offline', text: 'Everything is saved and calculated on your phone.' },
+        { icon: 'cloud', title: 'Automatic backup', text: 'Your information backs itself up to your Aye account.' },
+        { icon: 'camera', title: 'Reference photos', text: 'Save how a recipe turns out or a brand’s packaging.' },
+      ],
+    },
+    faq: {
+      title: 'Frequently asked questions',
+      items: [
+        { q: 'How much does it cost?', a: 'AyeKitchen is free.' },
+        {
+          q: 'Do I need internet?',
+          a: 'Only to sign in the first time. After that everything works offline, and your backup is sent when the internet comes back.',
+        },
+        {
+          q: 'Where is my information stored?',
+          a: 'On your phone. The app also keeps an automatic backup in your Aye account so you lose nothing if you switch phones.',
+        },
+        { q: 'Does it work on Android?', a: 'For now, only on iPhone.' },
+        {
+          q: 'How do I delete my data or my account?',
+          a: 'In the app, tap your account icon on "Inicio". There you can delete your AyeKitchen data or delete your Aye account entirely.',
+        },
+      ],
+      contactQ: 'I have a problem or an idea',
+      contactBefore: 'Write to us at ',
+      contactMiddle: ' or on ',
+      contactWhatsapp: 'WhatsApp',
+      contactAfter: ' and we will reply within 24 hours.',
+    },
+    closing: {
+      title: 'Do your math in minutes, not in a notebook.',
+      privacy: 'Privacy notice',
+      support: 'Support',
+      contact: 'Contact',
+    },
+  },
+}
