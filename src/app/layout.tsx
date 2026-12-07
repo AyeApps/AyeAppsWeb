@@ -119,7 +119,7 @@ export default function RootLayout({
           id="theme-init"
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');var k=/\\/kitchen(\\/|\\.html|$)/.test(window.location.pathname);if(t==='dark'||(t==null&&!k&&window.matchMedia('(prefers-color-scheme:dark)').matches)){document.documentElement.classList.add('dark')}else{document.documentElement.classList.remove('dark')}}catch(e){}})()`,
+            __html: `(function(){try{var t=localStorage.getItem('theme');var k=/\\/kitchen(\\/|\\.html|$)/.test(window.location.pathname);if(!k&&(t==='dark'||(t==null&&window.matchMedia('(prefers-color-scheme:dark)').matches))){document.documentElement.classList.add('dark')}else{document.documentElement.classList.remove('dark')}}catch(e){}})()`,
           }}
         />
         <Script
