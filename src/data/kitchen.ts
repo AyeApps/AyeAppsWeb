@@ -14,16 +14,7 @@ export interface KitchenCopy {
     secondary: string
     note: string
   }
-  phone: {
-    alt: string
-    recipe: string
-    yields: string
-    cost: string
-    perServing: string
-    suggest: string
-    profit: string
-    ingredients: string[]
-  }
+  phone: { alt: string; altBack: string }
   features: {
     title: string
     items: { icon: KitchenIcon; title: string; bullets: string[] }[]
@@ -57,14 +48,8 @@ export const kitchen: Record<'es' | 'en', KitchenCopy> = {
       note: 'Gratis · Funciona sin internet · Hecha en Querétaro',
     },
     phone: {
-      alt: 'Ejemplo de la pantalla de costo de una receta',
-      recipe: 'Pastel de chocolate',
-      yields: 'Rinde 12 porciones',
-      cost: 'Te cuesta $182.40',
-      perServing: 'Por porción $15.20',
-      suggest: 'Te sugerimos cobrar $420',
-      profit: 'Te quedan $237.60 de ganancia',
-      ingredients: ['Harina · 375 g · $9.40', 'Cacao · 80 g · $28.00', 'Mantequilla · 225 g · $61.50'],
+      alt: 'Pantalla de AyeKitchen con el costo de un pastel de chocolate: te cuesta $257.70 y te sugerimos cobrar $566.94.',
+      altBack: 'Pantalla de Inicio de AyeKitchen con las entregas de la semana.',
     },
     features: {
       title: 'Todo lo de tu negocio, en tu teléfono.',
@@ -159,14 +144,8 @@ export const kitchen: Record<'es' | 'en', KitchenCopy> = {
       note: 'Free · Works offline · Made in Querétaro',
     },
     phone: {
-      alt: 'Example of a recipe cost screen',
-      recipe: 'Chocolate cake',
-      yields: 'Makes 12 servings',
-      cost: 'Costs you $182.40',
-      perServing: 'Per serving $15.20',
-      suggest: 'We suggest charging $420',
-      profit: 'You keep $237.60 in profit',
-      ingredients: ['Flour · 375 g · $9.40', 'Cocoa · 80 g · $28.00', 'Butter · 225 g · $61.50'],
+      alt: 'AyeKitchen screen with the cost of a chocolate cake: it costs you $257.70 and we suggest charging $566.94.',
+      altBack: 'AyeKitchen Home screen with this week\'s deliveries.',
     },
     features: {
       title: 'Your whole business, on your phone.',

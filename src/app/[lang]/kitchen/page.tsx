@@ -123,34 +123,29 @@ export default async function KitchenPage({ params }: PageProps) {
               <p className="text-sm text-[var(--muted)]">{t.hero.note}</p>
             </ScrollReveal>
 
-            <ScrollReveal delay={120} className="mx-auto w-full max-w-sm">
-              <span className="sr-only">{t.phone.alt}</span>
-              <div
-                aria-hidden="true"
-                className="rounded-[2.5rem] border border-[var(--border-strong)] bg-[var(--surface-alt)] p-3"
-              >
-                <div className="rounded-[2rem] bg-[var(--surface-raised)] p-5">
-                  <div className="rounded-2xl border border-[var(--border)] p-4">
-                    <p className="text-lg font-bold">{t.phone.recipe}</p>
-                    <p className="mb-3 text-sm text-[var(--muted)]">{t.phone.yields}</p>
-                    <p className="text-base font-semibold">{t.phone.cost}</p>
-                    <p className="mb-4 text-sm text-[var(--muted)]">{t.phone.perServing}</p>
-                    <div className="rounded-xl bg-[var(--accent-amber-subtle)] p-4">
-                      <p className="font-bold">{t.phone.suggest}</p>
-                      <p className="text-sm text-[var(--muted)]">{t.phone.profit}</p>
-                    </div>
-                  </div>
-                  <ul className="mt-4 space-y-2">
-                    {t.phone.ingredients.map((line) => (
-                      <li
-                        key={line}
-                        className="rounded-xl border border-[var(--border)] px-4 py-2.5 text-sm text-[var(--muted)]"
-                      >
-                        {line}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+            <ScrollReveal delay={120} className="relative mx-auto w-full max-w-[19rem] lg:max-w-[21rem]">
+              {/* Segunda pantalla detrás, solo en escritorio */}
+              <div className="absolute -left-24 top-10 hidden w-[85%] -rotate-6 overflow-hidden rounded-[2.5rem] border-[6px] border-[var(--surface-inv)] shadow-2xl lg:block">
+                <img
+                  src="/kitchen/app-inicio.jpg"
+                  alt={t.phone.altBack}
+                  width={598}
+                  height={1300}
+                  loading="lazy"
+                  decoding="async"
+                  className="block h-auto w-full"
+                />
+              </div>
+              <div className="relative overflow-hidden rounded-[2.75rem] border-[6px] border-[var(--surface-inv)] shadow-2xl">
+                <img
+                  src="/kitchen/app-receta.jpg"
+                  alt={t.phone.alt}
+                  width={598}
+                  height={1300}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="block h-auto w-full"
+                />
               </div>
             </ScrollReveal>
           </div>
