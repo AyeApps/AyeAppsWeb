@@ -6,10 +6,6 @@ import { PROJECTS, type Project } from '@/data/projects'
 import ScrollReveal from './ScrollReveal'
 import {
   Home,
-  ClipboardList,
-  BookOpen,
-  LayoutGrid,
-  BarChart3,
   ExternalLink,
   Layers,
   Smartphone,
@@ -507,47 +503,26 @@ function FatimaSkeleton({ lang }: { lang: 'es' | 'en' }) {
     <>
       <span className="sr-only">
         {lang === 'es'
-          ? 'Ilustración del sitio de Fátima Reséndiz: portada, galería y panel de administración.'
-          : "Illustration of Fátima Reséndiz's site: hero, gallery and admin panel."}
+          ? 'Ilustración del sitio de Fátima Reséndiz: navegación y collage de fotografías.'
+          : "Illustration of Fátima Reséndiz's site: navigation and photo collage."}
       </span>
       <BrowserFrame label="fatimaresendiz.com">
-        <div className="flex h-full flex-col gap-3 p-4">
-          {/* Navegación */}
-          <div className="flex items-center justify-between">
-            <span className="h-3 w-16 rounded-full bg-[var(--foreground)] opacity-80" />
-            <div className="hidden items-center gap-2 sm:flex">
-              <Bar className="h-1.5 w-8" />
-              <Bar className="h-1.5 w-8" />
-              <Bar className="h-1.5 w-8" />
+        <div className="flex h-full flex-col">
+          {/* Navegación: logo, menú centrado y botón oscuro */}
+          <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--surface-alt)] px-4 py-2.5">
+            <span className="h-2.5 w-10 rounded-full bg-[var(--foreground)] opacity-70" />
+            <div className="flex items-center gap-2">
+              <Bar className="h-1 w-6 !bg-[var(--border-strong)]" />
+              <Bar className="h-1 w-7 !bg-[var(--border-strong)]" />
+              <Bar className="h-1 w-7 !bg-[var(--border-strong)]" />
+              <Bar className="h-1 w-8 !bg-[var(--border-strong)]" />
             </div>
-            <span className="h-4 w-12 rounded-full bg-[var(--accent-amber)]" />
+            <span className="h-3.5 w-11 rounded-[2px] bg-[var(--foreground)]" />
           </div>
-          {/* Portada */}
-          <div className="relative flex h-[38%] items-end overflow-hidden rounded-md bg-[var(--surface-alt)] p-3">
-            <div className="absolute -right-6 -top-8 h-28 w-28 rounded-full bg-[var(--accent-amber-subtle)]" />
-            <div className="absolute right-10 top-6 h-12 w-12 rounded-full border border-[var(--border-strong)]" />
-            <div className="relative space-y-1.5">
-              <span className="block h-2.5 w-28 rounded-full bg-[var(--foreground)] opacity-70" />
-              <span className="block h-2.5 w-20 rounded-full bg-[var(--foreground)] opacity-40" />
-            </div>
-          </div>
-          {/* Galería tipo mosaico */}
-          <div className="grid flex-1 grid-cols-4 gap-2">
-            <span className="rounded-md bg-[var(--surface-alt)]" />
-            <span className="mt-4 rounded-md bg-[var(--accent-amber-subtle)]" />
-            <span className="rounded-md bg-[var(--surface-alt)]" />
-            <span className="mt-2 rounded-md bg-[var(--surface-alt)]" />
-          </div>
-          {/* Panel de admin */}
-          <div className="flex items-center justify-between rounded-md border border-[var(--accent-amber-border)] bg-[var(--accent-amber-subtle)] px-3 py-2">
-            <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-[var(--accent-amber)]">
-              {lang === 'es' ? 'Panel de admin' : 'Admin panel'}
-            </span>
-            <div className="flex gap-1.5">
-              <Bar className="h-1.5 w-6 !bg-[var(--surface-raised)]" />
-              <Bar className="h-1.5 w-10 !bg-[var(--surface-raised)]" />
-              <Bar className="h-1.5 w-4 !bg-[var(--surface-raised)]" />
-            </div>
+          {/* Collage: retrato vertical a la izquierda, horizontal más abajo a la derecha */}
+          <div className="relative flex-1">
+            <span className="absolute left-[7%] top-[12%] h-[76%] w-[28%] bg-[var(--surface-alt)]" />
+            <span className="absolute right-[6%] top-[22%] h-[50%] w-[48%] bg-[var(--surface-alt)]" />
           </div>
         </div>
       </BrowserFrame>
@@ -556,66 +531,63 @@ function FatimaSkeleton({ lang }: { lang: 'es' | 'en' }) {
 }
 
 function KitchenSkeleton({ lang }: { lang: 'es' | 'en' }) {
-  const nav = [
-    { Icon: Home, active: false },
-    { Icon: ClipboardList, active: false },
-    { Icon: BookOpen, active: true },
-    { Icon: LayoutGrid, active: false },
-    { Icon: BarChart3, active: false },
-  ]
   return (
     <>
       <span className="sr-only">
         {lang === 'es'
-          ? 'Ilustración de AyeKitchen: una receta que cuesta $257.70 y con precio sugerido de $566.94.'
-          : 'Illustration of AyeKitchen: a recipe that costs $257.70 with a suggested price of $566.94.'}
+          ? 'Ilustración de la pantalla de Inicio de AyeKitchen en un iPhone.'
+          : 'Illustration of the AyeKitchen Home screen on an iPhone.'}
       </span>
-      <BrowserFrame label="AyeKitchen">
-        <div className="flex h-full font-business">
-          {/* Barra lateral de la app */}
-          <div className="flex w-11 flex-col items-center gap-2 border-r border-[var(--border)] bg-[var(--surface-alt)] py-3">
-            <span className="mb-2 h-6 w-6 rounded-lg bg-[var(--accent-amber)]" />
-            {nav.map(({ Icon, active }, i) => (
-              <span
-                key={i}
-                className={`flex h-7 w-7 items-center justify-center rounded-lg ${
-                  active ? 'bg-[var(--accent-amber-subtle)] text-[var(--accent-amber)]' : 'text-[var(--muted)]'
-                }`}
-              >
-                <Icon className="h-3.5 w-3.5" />
-              </span>
+      <div
+        aria-hidden="true"
+        className="relative h-[302px] overflow-hidden rounded-lg sm:h-[334px]"
+      >
+        {/* iPhone que asoma desde abajo */}
+        <div className="absolute left-1/2 top-5 h-[440px] w-[210px] -translate-x-1/2 rounded-[2.4rem] border-[5px] border-[var(--foreground)] bg-[var(--surface-raised)] p-3 pt-2.5 shadow-[0_24px_50px_-28px_var(--accent-amber-glow)] transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
+          {/* Barra de estado e isla dinámica */}
+          <div className="mb-2 flex items-center justify-between px-1">
+            <Bar className="h-1 w-5 !bg-[var(--foreground)] opacity-60" />
+            <span className="h-3.5 w-14 rounded-full bg-[var(--foreground)]" />
+            <Bar className="h-1 w-6 !bg-[var(--foreground)] opacity-60" />
+          </div>
+          {/* Avatar y botón + */}
+          <div className="mb-2 flex items-center justify-between">
+            <span className="h-5 w-5 rounded-full border-[1.5px] border-[var(--foreground)] opacity-70" />
+            <span className="h-5 w-5 rounded-full bg-[var(--accent-amber)]" />
+          </div>
+          {/* Saludo */}
+          <Bar className="mb-1.5 h-1 w-16" />
+          <span className="mb-1.5 block h-3 w-24 rounded-full bg-[var(--foreground)] opacity-80" />
+          <Bar className="mb-3 h-1 w-20" />
+          {/* Lo que sigue */}
+          <div className="mb-3 rounded-xl bg-[var(--accent-amber-subtle)] p-2.5">
+            <div className="mb-2 flex items-center justify-between">
+              <Bar className="h-1 w-10 !bg-[var(--accent-amber)] opacity-70" />
+              <Bar className="h-2 w-9 !bg-[var(--accent-amber)] opacity-25" />
+            </div>
+            <span className="mb-1.5 block h-2 w-20 rounded-full bg-[var(--foreground)] opacity-75" />
+            <Bar className="mb-2.5 h-1 w-14 !bg-[var(--foreground)] opacity-30" />
+            <span className="block h-4 rounded-md bg-[var(--surface-raised)]" />
+          </div>
+          {/* Esta semana */}
+          <Bar className="mb-2 h-1.5 w-14 !bg-[var(--foreground)] opacity-70" />
+          <div className="rounded-xl border border-[var(--border)]">
+            {[0, 1].map((i) => (
+              <div key={i} className={`flex items-center gap-2 px-2.5 py-2 ${i === 0 ? 'border-b border-[var(--border)]' : ''}`}>
+                <div className="flex w-4 flex-col items-center gap-0.5">
+                  <Bar className="h-0.5 w-3 !bg-[var(--accent-amber)]" />
+                  <span className="h-1.5 w-2 rounded-sm bg-[var(--foreground)] opacity-70" />
+                </div>
+                <div className="flex-1 space-y-1">
+                  <Bar className="h-1 w-14 !bg-[var(--foreground)] opacity-50" />
+                  <Bar className="h-1 w-20" />
+                </div>
+                <Bar className="h-2.5 w-9" />
+              </div>
             ))}
           </div>
-          {/* Receta */}
-          <div className="flex flex-1 flex-col gap-3 p-4">
-            <div>
-              <p className="text-sm font-extrabold tracking-tight text-[var(--foreground)]">
-                {lang === 'es' ? 'Pastel de chocolate' : 'Chocolate cake'}
-              </p>
-              <Bar className="mt-1.5 h-1.5 w-24" />
-            </div>
-            <div className="grid grid-cols-2 gap-3 rounded-xl bg-[var(--accent-amber-subtle)] p-3">
-              <div>
-                <p className="text-[9px] font-semibold text-[var(--muted)]">{lang === 'es' ? 'Te cuesta' : 'It costs you'}</p>
-                <p className="text-lg font-extrabold leading-tight text-[var(--foreground)]">$257.70</p>
-              </div>
-              <div>
-                <p className="text-[9px] font-semibold text-[var(--muted)]">{lang === 'es' ? 'Te sugerimos cobrar' : 'We suggest charging'}</p>
-                <p className="text-lg font-extrabold leading-tight text-[var(--accent-amber)]">$566.94</p>
-              </div>
-            </div>
-            <div className="flex-1 space-y-2">
-              {['w-20', 'w-14', 'w-24', 'w-16'].map((w, i) => (
-                <div key={i} className="flex items-center gap-2 rounded-lg border border-[var(--border)] px-2.5 py-2">
-                  <span className="h-4 w-4 shrink-0 rounded-md bg-[var(--accent-amber-subtle)]" />
-                  <Bar className={`h-1.5 ${w}`} />
-                  <Bar className="ml-auto h-1.5 w-8" />
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
-      </BrowserFrame>
+      </div>
     </>
   )
 }
