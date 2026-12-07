@@ -6,13 +6,11 @@ export type KitchenIcon = 'calculator' | 'clipboard' | 'wallet' | 'package' | 'w
 export interface KitchenCopy {
   meta: { title: string; description: string }
   hero: {
-    tag: string
     title: string
     sub: string
     ctaSoon: string
     ctaDownload: string
     secondary: string
-    note: string
   }
   phone: { alt: string; altBack: string }
   features: {
@@ -39,13 +37,11 @@ export const kitchen: Record<'es' | 'en', KitchenCopy> = {
         'Saca el costo real de tus recetas con los precios de tus tiendas, descubre cuánto cobrar y lleva tus pedidos en un solo lugar. App gratis para iPhone.',
     },
     hero: {
-      tag: 'App para iPhone · Para reposteras',
       title: 'Cuánto te cuesta de verdad cada pastel.',
       sub: 'Saca el costo real de tus recetas con los precios de tus tiendas, descubre cuánto cobrar para que te quede ganancia y lleva tus pedidos en un solo lugar.',
       ctaSoon: 'Muy pronto en el App Store',
       ctaDownload: 'Descargar en el App Store',
       secondary: 'Ver cómo funciona',
-      note: 'Gratis · Funciona sin internet · Hecha en Querétaro',
     },
     phone: {
       alt: 'Pantalla de AyeKitchen con el costo de un pastel de chocolate: te cuesta $257.70 y te sugerimos cobrar $566.94.',
@@ -135,13 +131,11 @@ export const kitchen: Record<'es' | 'en', KitchenCopy> = {
         'Get the real cost of your recipes with your own store prices, find out what to charge, and keep your orders in one place. Free iPhone app.',
     },
     hero: {
-      tag: 'iPhone app · For home bakers',
       title: 'What each cake really costs you.',
       sub: 'Get the real cost of your recipes using your stores’ prices, find out what to charge so you make a profit, and keep your orders in one place.',
       ctaSoon: 'Coming soon to the App Store',
       ctaDownload: 'Download on the App Store',
       secondary: 'See how it works',
-      note: 'Free · Works offline · Made in Querétaro',
     },
     phone: {
       alt: 'AyeKitchen screen with the cost of a chocolate cake: it costs you $257.70 and we suggest charging $566.94.',

@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowRight, Calculator, Camera, ClipboardList, Cloud, LifeBuoy, Mail, MessageCircle, Package, Wallet, WifiOff } from 'lucide-react'
+import { ArrowRight, Calculator, Camera, ClipboardList, Cloud, LifeBuoy, Mail, MessageCircle, Package, Smartphone, Wallet, WifiOff } from 'lucide-react'
 import { getDictionary, hasLocale } from '../dictionaries'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -55,17 +55,17 @@ export function generateStaticParams() {
 }
 
 function DownloadButton({ soon, download }: { soon: string; download: string }) {
-  const base =
-    'inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 text-base font-semibold transition-colors'
   if (appStoreUrl === null) {
+    // Aún no hay ficha: un aviso de estado, no un botón desactivado.
     return (
-      <span
-        role="link"
-        aria-disabled="true"
-        className={`${base} cursor-not-allowed border border-[var(--border-strong)] bg-[var(--surface-alt)] text-[var(--muted)]`}
-      >
+      <p className="inline-flex w-fit items-center gap-2.5 rounded-full bg-[var(--accent-amber-subtle)] px-4 py-2.5 text-sm font-semibold text-[var(--foreground)]">
+        <span className="relative flex h-2 w-2" aria-hidden="true">
+          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent-amber)] opacity-60 motion-reduce:animate-none" />
+          <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-amber)]" />
+        </span>
+        <Smartphone className="h-4 w-4 text-[var(--accent-amber)]" aria-hidden="true" />
         {soon}
-      </span>
+      </p>
     )
   }
   return (
@@ -73,8 +73,9 @@ function DownloadButton({ soon, download }: { soon: string; download: string }) 
       href={appStoreUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={`${base} ${focusRing} bg-[var(--accent-amber)] text-black hover:bg-[var(--accent-amber-hover)]`}
+      className={`inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--foreground)] px-8 py-4 text-base font-semibold text-[var(--foreground-inv)] transition-colors hover:bg-[var(--accent-amber)] hover:text-black sm:w-auto ${focusRing}`}
     >
+      <Smartphone className="h-5 w-5" aria-hidden="true" />
       {download}
     </a>
   )
@@ -99,54 +100,65 @@ export default async function KitchenPage({ params }: PageProps) {
           <FoodPattern />
           <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-2">
             <ScrollReveal>
-              <p className="mb-5 inline-block rounded-full bg-[var(--accent-amber-subtle)] px-4 py-1.5 text-sm font-medium text-[var(--foreground)]">
-                {t.hero.tag}
-              </p>
               <h1
                 id="kitchen-hero"
-                className="mb-6 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl"
+                className="mb-5 text-[2.5rem] font-extrabold leading-[1.05] tracking-[-0.03em] sm:mb-6 sm:text-5xl lg:text-6xl"
                 style={{ textWrap: 'balance' } as React.CSSProperties}
               >
                 {t.hero.title}
               </h1>
-              <p className="mb-8 max-w-xl text-lg leading-relaxed text-[var(--muted)]">{t.hero.sub}</p>
-              <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center">
-                <DownloadButton soon={t.hero.ctaSoon} download={t.hero.ctaDownload} />
-                <a
-                  href="#funciones"
-                  className={`inline-flex items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface-raised)] px-8 py-4 text-base font-medium transition-colors hover:border-[var(--accent-amber-border)] hover:bg-[var(--surface-alt)] ${focusRing}`}
-                >
-                  {t.hero.secondary}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
+              <p className="mb-8 max-w-xl text-[1.0625rem] leading-relaxed text-[var(--muted)] sm:text-lg">{t.hero.sub}</p>
+              <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5">
+                {appStoreUrl === null ? (
+                  <>
+                    <a
+                      href="#funciones"
+                      className={`inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--foreground)] px-8 py-4 text-base font-semibold text-[var(--foreground-inv)] transition-colors hover:bg-[var(--accent-amber)] hover:text-black sm:w-auto ${focusRing}`}
+                    >
+                      {t.hero.secondary}
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                    <DownloadButton soon={t.hero.ctaSoon} download={t.hero.ctaDownload} />
+                  </>
+                ) : (
+                  <>
+                    <DownloadButton soon={t.hero.ctaSoon} download={t.hero.ctaDownload} />
+                    <a
+                      href="#funciones"
+                      className={`inline-flex w-full items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface-raised)] px-8 py-4 text-base font-medium transition-colors hover:border-[var(--accent-amber-border)] hover:bg-[var(--surface-alt)] sm:w-auto ${focusRing}`}
+                    >
+                      {t.hero.secondary}
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </>
+                )}
               </div>
-              <p className="text-sm text-[var(--muted)]">{t.hero.note}</p>
             </ScrollReveal>
 
-            <ScrollReveal delay={120} className="relative mx-auto w-full max-w-[19rem] lg:max-w-[21rem]">
-              {/* Segunda pantalla detrás, solo en escritorio */}
-              <div className="absolute -left-24 top-10 hidden w-[85%] -rotate-6 overflow-hidden rounded-[2.5rem] border-[6px] border-[var(--surface-inv)] shadow-2xl lg:block">
-                <img
-                  src="/kitchen/app-inicio.jpg"
-                  alt={t.phone.altBack}
-                  width={598}
-                  height={1300}
-                  loading="lazy"
-                  decoding="async"
-                  className="block h-auto w-full"
-                />
-              </div>
-              <div className="relative overflow-hidden rounded-[2.75rem] border-[6px] border-[var(--surface-inv)] shadow-2xl">
-                <img
-                  src="/kitchen/app-receta.jpg"
-                  alt={t.phone.alt}
-                  width={598}
-                  height={1300}
-                  fetchPriority="high"
-                  decoding="async"
-                  className="block h-auto w-full"
-                />
-              </div>
+            <ScrollReveal
+              delay={120}
+              className="relative mx-auto mt-4 w-[66%] max-w-[17rem] translate-x-[18%] sm:max-w-[19rem] lg:mt-0 lg:w-full lg:max-w-[21rem] lg:translate-x-[18%]"
+            >
+              {/* Inicio, detrás e inclinado */}
+              <img
+                src="/kitchen/phone-inicio.webp"
+                alt={t.phone.altBack}
+                width={760}
+                height={1551}
+                loading="lazy"
+                decoding="async"
+                className="absolute -left-[42%] top-[9%] block h-auto w-[86%] -rotate-[9deg] drop-shadow-xl"
+              />
+              {/* Detalle de receta, al frente */}
+              <img
+                src="/kitchen/phone-receta.webp"
+                alt={t.phone.alt}
+                width={760}
+                height={1551}
+                fetchPriority="high"
+                decoding="async"
+                className="relative block h-auto w-full drop-shadow-2xl"
+              />
             </ScrollReveal>
           </div>
         </section>

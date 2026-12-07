@@ -35,8 +35,14 @@ export default function FoodPattern() {
         </defs>
         <rect width="100%" height="100%" fill="url(#kitchen-food-pattern)" />
       </svg>
+      {/* Móvil: el texto va arriba y el teléfono abajo, así que el velo baja de arriba */}
       <div
-        className="absolute inset-0"
+        className="absolute inset-0 lg:hidden"
+        style={{ background: 'linear-gradient(to bottom, var(--surface) 0%, var(--surface) 38%, transparent 62%)' }}
+      />
+      {/* Escritorio: el texto va a la izquierda */}
+      <div
+        className="absolute inset-0 hidden lg:block"
         style={{ background: 'linear-gradient(to right, var(--surface) 0%, var(--surface) 15%, transparent 60%)' }}
       />
     </div>
