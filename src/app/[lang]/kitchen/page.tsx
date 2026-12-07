@@ -59,10 +59,6 @@ function DownloadButton({ soon, download }: { soon: string; download: string }) 
     // Aún no hay ficha: un aviso de estado, no un botón desactivado.
     return (
       <p className="inline-flex w-fit items-center gap-2.5 rounded-full bg-[var(--accent-amber-subtle)] px-4 py-2.5 text-sm font-semibold text-[var(--foreground)]">
-        <span className="relative flex h-2 w-2" aria-hidden="true">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent-amber)] opacity-60 motion-reduce:animate-none" />
-          <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent-amber)]" />
-        </span>
         <Smartphone className="h-4 w-4 text-[var(--accent-amber)]" aria-hidden="true" />
         {soon}
       </p>
