@@ -2,23 +2,28 @@
 
 > Suite de ingeniería de software de alta precisión, infraestructura en la nube y aplicaciones multiplataforma.
 
-## Ecosistema de Productos & Plataformas
-- [AyeTasks](https://tasks.ayeapps.com): Sistema de productividad multiplataforma (iOS, Android, Web) con árboles jerárquicos de hasta 25 niveles y backend asíncrono en FastAPI + MongoDB.
-- [AyeVideoDownloader](https://video.ayeapps.com): Plataforma web de transcodificación y extracción multimedia en 4K HDR y MP3 a 320 kbps sin anuncios, con motor en FastAPI y FFmpeg.
-- [AyeFinance](https://finance.ayeapps.com): Motor de flujo de caja, gestión multicuentas y proyecciones automatizadas de liquidez a 30 días con Expo y FastAPI.
-- [AyeAuth](https://accounts.ayeapps.com): Servicio unificado de identidad, SSO y seguridad para todo el ecosistema AyeApps.
-- [Fatima Resendiz Web & iOS](https://fatimaresendiz.com): Ecosistema fotográfico profesional que integra sitio público en Next.js, app nativa de iOS y panel de administración privado con control total de precios, paquetes, citas y galerías Pic-Time en tiempo real.
+## Productos y clientes destacados
+- [AyeKitchen](https://ayeapps.com/es/kitchen): App nativa de iPhone para reposteras que trabajan por pedido desde casa. Calcula el costo real de cada receta con los precios de sus tiendas (convierte tazas y cucharadas a gramos, admite subrecetas y costos fijos), sugiere cuánto cobrar y lleva pedidos con anticipos, finanzas del mes, inventario y lista de compras. Funciona sin internet, con respaldo automático en la cuenta Aye. Gratis. Caso de estudio: https://ayeapps.com/es/portfolio/ayekitchen · Soporte: https://ayeapps.com/es/kitchen#soporte · Aviso de privacidad: https://ayeapps.com/es/kitchen/privacy
+- [Fatima Resendiz Web & iOS](https://fatimaresendiz.com): Ecosistema fotográfico profesional que integra sitio público en Next.js, app nativa de iOS y panel de administración privado con control total de precios, paquetes, citas y galerías Pic-Time en tiempo real. Caso de estudio: https://ayeapps.com/es/portfolio/fatima-resendiz
 
-## Servicios de Ingeniería de Software
-- Ecosistemas Todo-en-Uno: Plataformas Web de alto rendimiento (Next.js), Portales Privados de Autoservicio y Apps Móviles (iOS/Android con React Native y Swift).
-- Software Administrativo & CRM a Medida: Paneles de control centralizados con control estricto de roles, gestión de prospectos e integración con IA para resúmenes operativos.
-- Automatizaciones, Pagos & Conexión con Terceros: Pasarelas Stripe, sincronización con webhooks, Brevo y pipelines asistidos por IA para lectura de documentos.
-- Arquitectura Cloud & Resiliencia 24/7: Microservicios asíncronos en FastAPI, contenedores Docker, bases de datos MongoDB/PostgreSQL y distribución global en Cloudflare Edge.
+## Infraestructura compartida
+- [AyeAuth](https://accounts.ayeapps.com): Cuenta única Aye (SSO) para las apps del ecosistema, con Sign in with Apple y App Attest en iOS.
+
+## Proyectos anteriores (legacy)
+- [AyeTasks](https://tasks.ayeapps.com): Productividad multiplataforma con árboles de tareas de hasta 25 niveles (Expo + FastAPI + MongoDB).
+- [AyeVideoDownloader](https://video.ayeapps.com): Descarga y conversión multimedia sin anuncios (FastAPI + FFmpeg). Caso de estudio: https://ayeapps.com/es/portfolio/aye-video-downloader
+- [AyeFinance](https://finance.ayeapps.com): Flujo de caja y gestión multicuentas (Expo + FastAPI).
+
+## Servicios
+- Páginas web con citas y reservas en línea: agenda, confirmaciones y recordatorios por correo o WhatsApp, con panel de administración.
+- Portafolios y sitios profesionales: sitios rápidos y bilingües para fotógrafos, consultorios y profesionales independientes, editables desde un panel.
+- Aplicaciones móviles: apps para iOS y Android conectadas al sitio web y sincronizadas en tiempo real.
+- Sistemas administrativos, pagos e IA: paneles para clientes, cotizaciones e inventario, cobros en línea (Stripe), avisos automáticos y funciones de IA.
 
 ## Arquitectura Técnica
 - Backend Core: Python 3.12+, FastAPI (Strict Async), Beanie ODM (MongoDB), Docker Compose.
 - Frontend Web: Next.js 16 (App Router), React 19, TypeScript 5, Tailwind CSS v4, Geist UI.
-- Móvil: React Native + Expo SDK 57 (Continuous Native Generation) y SwiftUI 6 nativo en iOS y macOS.
+- Móvil: SwiftUI con Swift 6 nativo en iOS (AyeKitchen, Fatima Resendiz) y React Native + Expo en proyectos anteriores.
 - Seguridad: JWT (HS256), validación rigurosa con Pydantic y TypeScript, rate limiting y aislamiento por usuario.
 - Ubicación: Querétaro, Qro. México.
 - Contacto Directo: contact@ayeapps.com | WhatsApp: +52 (442) 107-1561 | https://ayeapps.com
