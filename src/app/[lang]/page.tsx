@@ -113,7 +113,7 @@ export default async function HomePage({ params }: PageProps) {
               </div>
             </ScrollReveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 gap-8">
               {featuredProjects.map((project, idx) => (
                 <ScrollReveal key={project.id} delay={idx * 80}>
                   <div className="bracket-corners card-lift flex flex-col justify-between h-full p-6 sm:p-8 rounded-xs border border-[var(--border)] bg-[var(--surface)] relative group">
@@ -281,7 +281,7 @@ export default async function HomePage({ params }: PageProps) {
               <p className="text-xs sm:text-sm text-[var(--muted)] max-w-md mx-auto mb-8">
                 {isEs
                   ? 'Ponte en contacto directo con nosotros para evaluar requerimientos y arquitectura.'
-                  : 'Get in direct touch with our engineering team to scope your system architecture.'}
+                  : 'Get in touch directly to talk about your project and how to build it.'}
               </p>
               <Link
                 href={`/${lang}/contact`}

@@ -195,28 +195,10 @@ export default async function ServicesPage({ params }: PageProps) {
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 pt-6 sm:pt-8 border-t border-[var(--border)]">
                   <div className="flex flex-col space-y-1">
                     <span className="text-2xl sm:text-3xl font-bold font-mono text-[var(--foreground)] tracking-tight">
-                      100%
+                      {lang === 'es' ? 'Sin plantillas' : 'No templates'}
                     </span>
                     <span className="text-[11px] uppercase tracking-[0.14em] font-medium text-[var(--muted)]">
-                      {lang === 'es' ? 'Código a Medida' : 'Custom Built'}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-col space-y-1">
-                    <span className="text-2xl sm:text-3xl font-bold font-mono text-[var(--foreground)] tracking-tight">
-                      Web + App
-                    </span>
-                    <span className="text-[11px] uppercase tracking-[0.14em] font-medium text-[var(--muted)]">
-                      {lang === 'es' ? 'Ecosistema Unificado' : 'Unified Ecosystem'}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-col space-y-1">
-                    <span className="text-2xl sm:text-3xl font-bold font-mono text-[var(--foreground)] tracking-tight">
-                      Real-Time
-                    </span>
-                    <span className="text-[11px] uppercase tracking-[0.14em] font-medium text-[var(--muted)]">
-                      {lang === 'es' ? 'Sincronización Cloud' : 'Cloud Sync'}
+                      {lang === 'es' ? 'Diseño hecho para tu negocio' : 'Designed for your business'}
                     </span>
                   </div>
 
@@ -225,7 +207,25 @@ export default async function ServicesPage({ params }: PageProps) {
                       24 / 7
                     </span>
                     <span className="text-[11px] uppercase tracking-[0.14em] font-medium text-[var(--muted)]">
-                      {lang === 'es' ? 'Disponibilidad Edge' : 'Edge Availability'}
+                      {lang === 'es' ? 'Reservas y pagos en línea' : 'Online booking & payments'}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-col space-y-1">
+                    <span className="text-2xl sm:text-3xl font-bold font-mono text-[var(--foreground)] tracking-tight">
+                      {lang === 'es' ? 'IA' : 'AI'}
+                    </span>
+                    <span className="text-[11px] uppercase tracking-[0.14em] font-medium text-[var(--muted)]">
+                      {lang === 'es' ? 'Integrada donde aporta' : 'Built in where it helps'}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-col space-y-1">
+                    <span className="text-2xl sm:text-3xl font-bold font-mono text-[var(--foreground)] tracking-tight">
+                      ES / EN
+                    </span>
+                    <span className="text-[11px] uppercase tracking-[0.14em] font-medium text-[var(--muted)]">
+                      {lang === 'es' ? 'Sitios bilingües' : 'Bilingual websites'}
                     </span>
                   </div>
                 </div>
@@ -259,7 +259,7 @@ export default async function ServicesPage({ params }: PageProps) {
               <p className="text-xs sm:text-sm text-[var(--muted)] max-w-lg mx-auto mb-8">
                 {lang === 'es'
                   ? 'Hablemos directamente sobre tu proyecto, requerimientos de negocio y arquitectura en la nube sin intermediarios.'
-                  : 'Connect directly with our engineering team to discuss your project scope and cloud architecture.'}
+                  : "Let's talk directly about your project, your business needs and how to build it."}
               </p>
               <Link
                 href={`/${lang}/contact`}

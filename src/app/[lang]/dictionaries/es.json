@@ -11,16 +11,16 @@
     "badge": "Desarrollo de Software & Sistemas Cloud · Querétaro, México",
     "headline1": "Sistemas de Software.",
     "headline2": "Escalables y en la Nube.",
-    "sub": "No creamos páginas web aisladas: diseñamos y construimos sistemas completos e integrados. Conectamos tu plataforma web con aplicaciones móviles para iOS, integraciones con IA y servidores en la nube que se sincronizan en tiempo real. Todo seguro, ultrarrápido y desarrollado con Next.js, Swift y Python para escalar sin límites.",
+    "sub": "No solo creamos páginas web aisladas: diseñamos y construimos sistemas web a la medida de tu negocio. Desde páginas con sistema de citas y portafolios profesionales hasta aplicaciones móviles, con funciones de IA para atender mejor a tus clientes. Todo seguro, ultrarrápido y siempre disponible.",
     "cta_primary": "Explorar Ecosistema",
     "cta_secondary": "Conocer Servicios",
     "featured_title": "Trabajo Destacado",
     "view_all_projects": "Ver todos los proyectos y sistemas",
     "stats": [
-      { "value": "100%", "label": "Ecosistema Integrado" },
-      { "value": "< 1.2s", "label": "Carga Global en Edge" },
-      { "value": "99.9%", "label": "Disponibilidad Cloud" },
-      { "value": "1 a 1", "label": "Trato con Ingenieros" }
+      { "value": "IA", "label": "Integrada en tu sistema" },
+      { "value": "< 1.2s", "label": "Tiempo de carga" },
+      { "value": "99.9%", "label": "Disponibilidad" },
+      { "value": "< 24h", "label": "Respuesta a tu mensaje" }
     ]
   },
   "portfolio_page": {
@@ -91,32 +91,32 @@
   },
   "services": {
     "badge": "02 / Especialidades",
-    "title": "Sistemas completos diseñados para operar y escalar.",
-    "sub": "Soluciones integrales de software: plataformas web, portales de autoservicio, software administrativo y aplicaciones móviles conectadas.",
+    "title": "Lo que construimos para tu negocio.",
+    "sub": "Páginas web con citas, portafolios profesionales, apps móviles y sistemas administrativos, con IA donde realmente aporta.",
     "items": [
       {
         "index": "01",
-        "title": "Ecosistemas Todo-en-Uno (Web, Portal & App Móvil)",
-        "description": "Diseñamos y programamos sistemas completos donde cada pieza está conectada: la web pública para proyectar prestigio y captar clientes, el portal privado de autoservicio y la aplicación móvil para operar tu negocio desde cualquier lugar en tiempo real.",
-        "tags": ["Next.js", "React Native", "Expo", "iOS / Android", "Sistemas Completos"]
+        "title": "Páginas web con citas y reservas en línea",
+        "description": "Tu página web y tu agenda en un mismo lugar: tus clientes ven tus servicios, eligen día y hora disponibles y reciben confirmación y recordatorio automático por correo o WhatsApp. Se acabaron las citas dobles y los mensajes sin contestar.",
+        "tags": ["Agenda en línea", "Recordatorios", "WhatsApp", "Panel de admin", "Next.js"]
       },
       {
         "index": "02",
-        "title": "Software Administrativo & CRM a Medida",
-        "description": "Sustituimos el desorden de hojas de cálculo de Excel y chats dispersos de WhatsApp por un panel de control centralizado en la nube. Seguimiento de prospectos, cotizaciones en tiempo real, inventarios, control estricto de accesos e integración con IA para resúmenes automáticos y análisis operativo.",
-        "tags": ["Dashboards", "CRM a Medida", "Integración IA", "PostgreSQL", "Control de Roles"]
+        "title": "Portafolios y sitios profesionales",
+        "description": "Para fotógrafos, consultorios, despachos y profesionales independientes: un sitio rápido y bilingüe que muestra tu trabajo, aparece en Google y convierte visitas en clientes. Lo actualizas tú desde un panel, sin tocar código.",
+        "tags": ["SEO", "Bilingüe", "Panel de edición", "Galerías", "Next.js"]
       },
       {
         "index": "03",
-        "title": "Automatizaciones, Pagos & Conexión con Terceros",
-        "description": "Conectamos tu sistema con el ecosistema global para que tu empresa opere en piloto automático: cobros y suscripciones con Stripe, facturación, alertas automáticas por correo o mensajería, sincronización con APIs/webhooks y flujos asistidos por IA para lectura de documentos y respuestas inteligentes.",
-        "tags": ["Stripe", "Webhooks", "Flujos con IA", "APIs REST", "Automatización"]
+        "title": "Aplicaciones móviles",
+        "description": "Apps para iOS y Android conectadas a tu página web: tus clientes reservan, pagan o consultan desde su teléfono, y tú administras tu negocio desde el tuyo. Todo sincronizado en tiempo real.",
+        "tags": ["iOS", "Android", "Swift", "React Native", "Tiempo real"]
       },
       {
         "index": "04",
-        "title": "Arquitectura Cloud, Resiliencia & Continuidad 24/7",
-        "description": "Infraestructura contenerizada con Docker y distribuida globalmente en Cloudflare y servidores cloud. Garantizamos 99.9% de disponibilidad, carga instantánea, copias de seguridad continuas y mantenimiento preventivo para que tu software nunca se caiga.",
-        "tags": ["Docker", "Cloudflare Edge", "FastAPI Async", "Monitoreo 24/7", "Seguridad Cloud"]
+        "title": "Sistemas administrativos, pagos e IA",
+        "description": "Un panel para dejar atrás el Excel y los chats dispersos: clientes, cotizaciones, inventario y accesos por rol. Lo conectamos con cobros en línea, avisos automáticos por correo y WhatsApp, y funciones de IA que resumen información y responden preguntas frecuentes de tus clientes.",
+        "tags": ["CRM a medida", "Stripe", "Automatizaciones", "IA", "Control de roles"]
       }
     ]
   },
@@ -170,7 +170,7 @@
     "sub": "Platícanos tu idea o requerimientos técnicos. Te asesoramos directamente para definir la arquitectura, la integración web/móvil y el plan de desarrollo sin intermediarios.",
     "under_construction_title": "Asesoría & Diagnóstico Técnico Directo",
     "under_construction_badge": "Atención Inmediata",
-    "under_construction_text": "Para asegurar un análisis técnico riguroso de tu proyecto desde el primer día, te conectas directamente con nuestro equipo de ingeniería:",
+    "under_construction_text": "Para entender bien tu proyecto desde el primer día, hablas directamente con quien lo va a diseñar y construir:",
     "channels": {
       "email_label": "Correo Electrónico",
       "email_val": "contact@ayeapps.com",

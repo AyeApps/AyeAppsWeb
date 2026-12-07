@@ -22,8 +22,8 @@ export async function generateMetadata({ params }: PageProps) {
     ? 'Contacto & Canales Directos — AyeApps'
     : 'Contact & Direct Channels — AyeApps'
   const description = isEs
-    ? 'Ponte en contacto directo con el equipo de ingeniería de software de AyeApps por WhatsApp, Email o Redes Sociales.'
-    : 'Direct contact with the AyeApps software engineering team via WhatsApp, Email, or Social Networks.'
+    ? 'Escríbenos por WhatsApp, correo o el formulario y platica directamente con quien construirá tu proyecto.'
+    : 'Reach us via WhatsApp, email or the form and talk directly with the person who will build your project.'
 
   return {
     title,
@@ -85,7 +85,7 @@ export default async function ContactPage({ params }: PageProps) {
   const contactSchema = {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
-    name: lang === 'es' ? 'Contacto con Ingeniería AyeApps' : 'AyeApps Engineering Contact',
+    name: lang === 'es' ? 'Contacto AyeApps' : 'Contact AyeApps',
     description: dict.contact.sub,
     url: `https://ayeapps.com/${lang}/contact`,
     mainEntity: {
@@ -189,10 +189,10 @@ export default async function ContactPage({ params }: PageProps) {
 
                   <div className="flex flex-col space-y-1">
                     <span className="text-2xl sm:text-3xl font-bold font-mono text-[var(--foreground)] tracking-tight">
-                      {lang === 'es' ? '1 a 1' : '1 on 1'}
+                      {lang === 'es' ? 'Directo' : 'Direct'}
                     </span>
                     <span className="text-[11px] uppercase tracking-[0.14em] font-medium text-[var(--muted)]">
-                      {lang === 'es' ? 'Trato con Ingenieros' : 'Direct with Engineers'}
+                      {lang === 'es' ? 'Hablas con quien lo construye' : 'Talk to the person who builds it'}
                     </span>
                   </div>
 

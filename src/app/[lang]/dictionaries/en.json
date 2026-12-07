@@ -11,16 +11,16 @@
     "badge": "Software Engineering & Cloud Systems · Querétaro, Mexico",
     "headline1": "End-to-End Systems.",
     "headline2": "Scalable & Cloud-Native.",
-    "sub": "We don't just build standalone websites: we architect and engineer complete, integrated software systems. We seamlessly connect your web platform with native iOS apps, AI integrations, and cloud backends syncing in real time. Fast, secure, and built with Next.js, Swift, and Python to help your business scale effortlessly.",
+    "sub": "We don't just build standalone websites: we design and build web systems tailored to your business. From websites with online booking and professional portfolios to mobile apps, with AI features that help you serve your clients better. Secure, lightning-fast and always available.",
     "cta_primary": "Explore Ecosystem",
     "cta_secondary": "View Services",
     "featured_title": "Featured Work",
     "view_all_projects": "View all projects & systems",
     "stats": [
-      { "value": "100%", "label": "Integrated Ecosystem" },
-      { "value": "< 1.2s", "label": "Global Edge Load Time" },
-      { "value": "99.9%", "label": "Cloud Uptime" },
-      { "value": "1-on-1", "label": "Direct Engineering" }
+      { "value": "AI", "label": "Built into your system" },
+      { "value": "< 1.2s", "label": "Page load time" },
+      { "value": "99.9%", "label": "Uptime" },
+      { "value": "< 24h", "label": "Reply to your message" }
     ]
   },
   "portfolio_page": {
@@ -91,32 +91,32 @@
   },
   "services": {
     "badge": "02 / Capabilities",
-    "title": "End-to-end systems engineered for real-world operations.",
-    "sub": "Comprehensive software solutions: public web platforms, private client portals, custom CRMs, and mobile apps.",
+    "title": "What we build for your business.",
+    "sub": "Websites with online booking, professional portfolios, mobile apps and admin systems, with AI where it actually helps.",
     "items": [
       {
         "index": "01",
-        "title": "All-in-One Digital Ecosystems (Web, Portal & Mobile App)",
-        "description": "We engineer complete systems where every component is seamlessly connected: public website to attract clients, private self-service portal, and mobile apps to operate your business from anywhere in real time.",
-        "tags": ["Next.js", "React Native", "Expo", "iOS / Android", "Complete Systems"]
+        "title": "Websites with online booking",
+        "description": "Your website and your calendar in one place: clients see your services, pick an available day and time, and get an automatic confirmation and reminder by email or WhatsApp. No more double bookings or unanswered messages.",
+        "tags": ["Online booking", "Reminders", "WhatsApp", "Admin panel", "Next.js"]
       },
       {
         "index": "02",
-        "title": "Custom Operations Software & Tailored CRM",
-        "description": "We replace chaotic Excel spreadsheets and scattered WhatsApp messages with a unified cloud control panel. Live lead pipelines, real-time quotes, inventory tracking, strict role-based access control, and integrated AI for automated summaries and operational analysis.",
-        "tags": ["Dashboards", "Custom CRM", "AI Integration", "PostgreSQL", "Role-Based Access"]
+        "title": "Portfolios and professional websites",
+        "description": "For photographers, clinics, firms and independent professionals: a fast, bilingual site that showcases your work, shows up on Google and turns visitors into clients. You update it yourself from a panel, no code needed.",
+        "tags": ["SEO", "Bilingual", "Content panel", "Galleries", "Next.js"]
       },
       {
         "index": "03",
-        "title": "Automation, Payment Infrastructure & APIs",
-        "description": "Connecting your platform to the world so your business runs on autopilot: automated billing and subscriptions with Stripe, instant transactional alerts, webhook sync, and AI-assisted workflows for smart document parsing and automated responses.",
-        "tags": ["Stripe", "Webhooks", "AI Workflows", "REST APIs", "Automation"]
+        "title": "Mobile apps",
+        "description": "iOS and Android apps connected to your website: your clients book, pay or check their info from their phone, and you run your business from yours. Everything syncs in real time.",
+        "tags": ["iOS", "Android", "Swift", "React Native", "Real time"]
       },
       {
         "index": "04",
-        "title": "Cloud Architecture, Resilience & 24/7 Uptime",
-        "description": "Containerized infrastructure using Docker and deployed globally on Cloudflare and cloud servers. We guarantee 99.9% uptime, instant page loads, continuous automated backups, and proactive maintenance so your software never goes down.",
-        "tags": ["Docker", "Cloudflare Edge", "Async FastAPI", "24/7 Monitoring", "Cloud Security"]
+        "title": "Admin systems, payments and AI",
+        "description": "A panel to leave spreadsheets and scattered chats behind: clients, quotes, inventory and role-based access. We connect it to online payments, automatic email and WhatsApp notifications, and AI features that summarize information and answer your clients' frequent questions.",
+        "tags": ["Custom CRM", "Stripe", "Automation", "AI", "Role-based access"]
       }
     ]
   },
@@ -170,7 +170,7 @@
     "sub": "Tell us about your vision and technical requirements. Talk directly with engineers to map out your architecture, web-to-mobile integrations, and roadmap.",
     "under_construction_title": "Direct Engineering Advisory",
     "under_construction_badge": "Immediate Access",
-    "under_construction_text": "To provide a thorough architectural assessment from day one, you connect directly with our engineering team without sales intermediaries:",
+    "under_construction_text": "To understand your project properly from day one, you talk directly with the person who will design and build it:",
     "channels": {
       "email_label": "Direct Email",
       "email_val": "contact@ayeapps.com",
