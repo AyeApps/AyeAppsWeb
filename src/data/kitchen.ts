@@ -118,19 +118,19 @@ export const kitchen: Record<'es' | 'en', KitchenCopy> = {
     faq: {
       title: 'Preguntas frecuentes',
       items: [
-        { q: '¿Cuánto cuesta?', a: 'AyeKitchen es gratis.' },
+        { q: '¿Cuánto cuesta?', a: 'AyeKitchen es gratis. Puedes usar el costeo de recetas, los pedidos, las finanzas y el inventario sin pagar nada. No tiene anuncios y no te pedimos tarjeta.' },
         {
           q: '¿Necesito internet?',
-          a: 'Solo para entrar la primera vez. Después todo funciona sin conexión, y tu respaldo se envía cuando vuelve el internet.',
+          a: 'Solo para entrar la primera vez con tu cuenta de Apple o tu correo. Después puedes costear recetas, anotar pedidos y llevar tu inventario sin conexión, aunque en tu cocina no haya señal. Cuando vuelve el internet, la app manda tu respaldo sola.',
         },
         {
           q: '¿Dónde se guarda mi información?',
-          a: 'En tu teléfono. Además, la app guarda un respaldo automático en tu cuenta Aye para que no pierdas nada si cambias de teléfono.',
+          a: 'Todo se guarda y se calcula en tu teléfono, por eso la app es rápida. Mientras la usas, se manda un respaldo automático a tu cuenta Aye cada pocos minutos: si cambias o pierdes tu teléfono, entras con la misma cuenta y recuperas tus recetas, pedidos y precios. No vendemos ni compartimos tu información.',
         },
-        { q: '¿Funciona en Android?', a: 'Por ahora solo en iPhone.' },
+        { q: '¿Funciona en Android?', a: 'Por ahora AyeKitchen solo está para iPhone. Si te interesa una versión para Android, escríbenos: saber cuántas personas la quieren nos ayuda a decidir cuándo hacerla.' },
         {
           q: '¿Cómo borro mis datos o mi cuenta?',
-          a: 'En la app, toca el ícono de tu cuenta en Inicio. Ahí puedes borrar tus datos de AyeKitchen o eliminar tu cuenta Aye por completo.',
+          a: 'En la app, toca el ícono de tu cuenta en Inicio. Tienes dos opciones: «Borrar mis datos de AyeKitchen» borra tus recetas, pedidos y respaldos, pero conserva tu cuenta Aye; «Eliminar mi cuenta Aye» borra todo, incluida la cuenta que usas en las demás apps de AyeApps. Las dos son definitivas.',
         },
       ],
       contactQ: 'Tengo un problema o una idea',
@@ -219,19 +219,19 @@ export const kitchen: Record<'es' | 'en', KitchenCopy> = {
     faq: {
       title: 'Frequently asked questions',
       items: [
-        { q: 'How much does it cost?', a: 'AyeKitchen is free.' },
+        { q: 'How much does it cost?', a: 'AyeKitchen is free. You can use recipe costing, orders, finances and inventory without paying anything. There are no ads and we never ask for a card.' },
         {
           q: 'Do I need internet?',
-          a: 'Only to sign in the first time. After that everything works offline, and your backup is sent when the internet comes back.',
+          a: 'Only to sign in the first time with your Apple account or your email. After that you can cost recipes, log orders and track your inventory offline, even if your kitchen has no signal. When the internet comes back, the app sends your backup on its own.',
         },
         {
           q: 'Where is my information stored?',
-          a: 'On your phone. The app also keeps an automatic backup in your Aye account so you lose nothing if you switch phones.',
+          a: 'Everything is stored and calculated on your phone, which is why the app is fast. While you use it, an automatic backup is sent to your Aye account every few minutes: if you switch or lose your phone, sign in with the same account and get your recipes, orders and prices back. We never sell or share your information.',
         },
-        { q: 'Does it work on Android?', a: 'For now, only on iPhone.' },
+        { q: 'Does it work on Android?', a: 'For now AyeKitchen is only available for iPhone. If you would like an Android version, write to us: knowing how many people want it helps us decide when to build it.' },
         {
           q: 'How do I delete my data or my account?',
-          a: 'In the app, tap your account icon on "Inicio". There you can delete your AyeKitchen data or delete your Aye account entirely.',
+          a: 'In the app, tap your account icon on "Inicio". You have two options: "Borrar mis datos de AyeKitchen" deletes your recipes, orders and backups but keeps your Aye account; "Eliminar mi cuenta Aye" deletes everything, including the account you use in the other AyeApps apps. Both are permanent.',
         },
       ],
       contactQ: 'I have a problem or an idea',
