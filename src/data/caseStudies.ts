@@ -557,8 +557,8 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     slug: 'ayekitchen',
     title: 'AyeKitchen',
     clientName: {
-      es: 'Repostería familiar',
-      en: 'Family bakery'
+      es: 'Dos reposterías caseras',
+      en: 'Two home bakeries'
     },
     projectTypeBusiness: {
       es: 'App de iPhone para llevar un negocio de repostería desde casa',
@@ -592,16 +592,16 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
     },
     techBadge: { es: 'Local-first · Swift 6', en: 'Local-first · Swift 6' },
     overviewBusiness: {
-      es: 'La novia y la mamá de Alberto emprenden juntas: hacen y venden pasteles y cupcakes desde cero, por pedido, desde casa. Llevaban todo en papel y libretas: recetas, precios de ingredientes, pedidos y anticipos. Necesitaban una forma fácil de dejar el papel, tener todo registrado y poder llevar su negocio. AyeKitchen nació para ellas.',
-      en: 'Alberto\'s girlfriend and his mom run a business together: they bake and sell cakes and cupcakes from scratch, to order, from home. They kept everything on paper and in notebooks: recipes, ingredient prices, orders and deposits. They needed an easy way to leave paper behind, have everything recorded and run their business. AyeKitchen was born for them.',
+      es: 'Mi novia y mi mamá son emprendedoras: cada una tiene su propio negocio de repostería y hacen y venden pasteles y cupcakes desde cero, por pedido, desde casa. Las dos llevaban todo en papel y libretas: recetas, precios de ingredientes, pedidos y anticipos. Necesitaban una forma fácil de dejar el papel, tener todo registrado y poder llevar su negocio. AyeKitchen nació para ellas.',
+      en: 'My girlfriend and my mom are entrepreneurs: each runs her own baking business, making and selling cakes and cupcakes from scratch, to order, from home. Both kept everything on paper and in notebooks: recipes, ingredient prices, orders and deposits. They needed an easy way to leave paper behind, have everything recorded and run their business. AyeKitchen was born for them.',
     },
     overviewTech: {
       es: 'App nativa de iPhone en SwiftUI con Swift 6. La lógica de dominio vive en un paquete SwiftPM (KitchenKit) con 169 pruebas. Los datos viven en el teléfono y un servidor FastAPI + MongoDB en Docker solo autentica y guarda respaldos.',
       en: 'Native iPhone app in SwiftUI with Swift 6. Domain logic lives in a SwiftPM package (KitchenKit) with 169 tests. Data lives on the phone and a FastAPI + MongoDB server in Docker only authenticates and stores backups.',
     },
     challengeBusiness: {
-      es: 'La novia y la mamá de Alberto emprenden juntas: hacen y venden pasteles y cupcakes desde cero, por pedido, desde casa. Llevaban todo en papel y libretas, y necesitaban una forma fácil de dejar el papel, tener todo registrado y poder llevar su negocio. No sabían cuánto les costaba de verdad cada pastel. Los precios cambian en Walmart, Costco y el mercado; las recetas están en tazas y cucharadas pero se compra por peso o por pieza; los pedidos llegan por mensaje con fecha de entrega y a veces con anticipo. En papel se pierden datos y las cuentas se hacen a mano.',
-      en: 'Alberto\'s girlfriend and his mom run a business together: they bake and sell cakes and cupcakes from scratch, to order, from home. They kept everything on paper and in notebooks, and needed an easy way to stop using paper, keep everything recorded and run their business. They did not know what each cake really cost them. Prices change at Walmart, Costco and the market; recipes are written in cups and spoons but ingredients are bought by weight or piece; orders arrive by message with a delivery date and sometimes a deposit. On paper data gets lost and the math is done by hand.',
+      es: 'Mi novia y mi mamá son emprendedoras: cada una tiene su propio negocio de repostería y hacen y venden pasteles y cupcakes desde cero, por pedido, desde casa. Las dos llevaban todo en papel y libretas, y necesitaban una forma fácil de dejar el papel, tener todo registrado y poder llevar su negocio. No sabían cuánto les costaba de verdad cada pastel. Los precios cambian en Walmart, Costco y el mercado; las recetas están en tazas y cucharadas pero se compra por peso o por pieza; los pedidos llegan por mensaje con fecha de entrega y a veces con anticipo. En papel se pierden datos y las cuentas se hacen a mano.',
+      en: 'My girlfriend and my mom are entrepreneurs: each runs her own baking business, making and selling cakes and cupcakes from scratch, to order, from home. Both kept everything on paper and in notebooks, and needed an easy way to stop using paper, keep everything recorded and run their business. They did not know what each cake really cost them. Prices change at Walmart, Costco and the market; recipes are written in cups and spoons but ingredients are bought by weight or piece; orders arrive by message with a delivery date and sometimes a deposit. On paper data gets lost and the math is done by hand.',
     },
     challengeTech: {
       es: 'Convertir unidades de cocina (tazas, cucharadas) a gramos, mililitros o piezas según cada ingrediente; resolver subrecetas y costos fijos sin errores de redondeo; y que todo funcione sin internet, con los datos protegidos por un respaldo.',
