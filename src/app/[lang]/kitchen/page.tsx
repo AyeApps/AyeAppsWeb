@@ -5,6 +5,7 @@ import { getDictionary, hasLocale } from '../dictionaries'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import ScrollReveal from '@/components/ScrollReveal'
+import FoodPattern from '@/components/kitchen/FoodPattern'
 import { appStoreUrl, kitchen, type KitchenIcon } from '@/data/kitchen'
 
 interface PageProps {
@@ -91,8 +92,12 @@ export default async function KitchenPage({ params }: PageProps) {
       <Navbar dict={dict} lang={lang} />
       <main id="main" className="font-business bg-[var(--surface)] text-[var(--foreground)]">
         {/* Hero */}
-        <section aria-labelledby="kitchen-hero" className="px-4 sm:px-6 pt-28 pb-16 sm:pb-24">
-          <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
+        <section
+          aria-labelledby="kitchen-hero"
+          className="relative flex min-h-screen min-h-[100dvh] flex-col justify-center overflow-hidden px-4 pt-20 pb-10 sm:px-6 sm:pt-24 sm:pb-12"
+        >
+          <FoodPattern />
+          <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-2">
             <ScrollReveal>
               <p className="mb-5 inline-block rounded-full bg-[var(--accent-amber-subtle)] px-4 py-1.5 text-sm font-medium text-[var(--foreground)]">
                 {t.hero.tag}

@@ -437,3 +437,16 @@ html {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Kitchen hero: food icon pattern drifting diagonally (one tile period, ~7.5px/s) */
+@keyframes food-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(240px, 240px, 0); }
+}
+.food-drift {
+  animation: food-drift 32s linear infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .food-drift { animation: none !important; }
+}
