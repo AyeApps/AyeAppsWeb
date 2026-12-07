@@ -37,7 +37,7 @@ export interface KitchenCopy {
     items: { q: string; a: string }[]
   }
   support: { title: string; text: string; emailLabel: string; whatsappLabel: string; note: string }
-  closing: { title: string; privacy: string; support: string; contact: string }
+  closing: { title: string; privacy: string; support: string }
 }
 
 export const kitchen: Record<'es' | 'en', KitchenCopy> = {
@@ -141,7 +141,6 @@ export const kitchen: Record<'es' | 'en', KitchenCopy> = {
       title: 'Haz tus cuentas en minutos, no en una libreta.',
       privacy: 'Aviso de privacidad',
       support: 'Soporte',
-      contact: 'Contacto',
     },
   },
   en: {
@@ -244,7 +243,6 @@ export const kitchen: Record<'es' | 'en', KitchenCopy> = {
       title: 'Do your math in minutes, not in a notebook.',
       privacy: 'Privacy notice',
       support: 'Support',
-      contact: 'Contact',
     },
   },
 }

@@ -310,12 +310,6 @@ export default async function KitchenPage({ params }: PageProps) {
                 >
                   {t.closing.support}
                 </a>
-                <Link
-                  href={`/${lang}/contact`}
-                  className={`rounded underline underline-offset-4 hover:text-[var(--foreground)] ${focusRing}`}
-                >
-                  {t.closing.contact}
-                </Link>
               </nav>
             </ScrollReveal>
           </div>
