@@ -39,7 +39,9 @@
     "filter_macos": "macOS & DSP",
     "view_case": "Ver caso de estudio",
     "view_github": "Ver repositorio",
-    "view_live": "Visitar plataforma"
+    "view_live": "Visitar plataforma",
+    "legacy_title": "Legacy",
+    "legacy_sub": "Proyectos anteriores y productos en pausa."
   },
   "services_page": {
     "badge": "Ingeniería de Software & Cloud",
@@ -230,6 +232,11 @@
     "nav_title": "Navegación",
     "status_badge": "Plataformas en Producción",
     "apps": {
+      "kitchen": {
+        "name": "AyeKitchen",
+        "desc": "Costos y pedidos para reposteras",
+        "tag": "Repostería"
+      },
       "video": {
         "name": "AyeVideoDownloader",
         "desc": "Descargador Multimedia 4K & MP3",

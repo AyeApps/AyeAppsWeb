@@ -552,5 +552,226 @@ export const CASE_STUDIES: Record<string, CaseStudyData> = {
         }
       }
     ]
+  },
+  'ayekitchen': {
+    slug: 'ayekitchen',
+    title: 'AyeKitchen',
+    clientName: {
+      es: 'Repostería familiar',
+      en: 'Family bakery'
+    },
+    projectTypeBusiness: {
+      es: 'App de iPhone para llevar un negocio de repostería desde casa',
+      en: 'iPhone app to run a home bakery business'
+    },
+    projectTypeTech: {
+      es: 'App nativa SwiftUI local-first, paquete SwiftPM de dominio y backend FastAPI de respaldo',
+      en: 'Native local-first SwiftUI app, SwiftPM domain package and FastAPI backup backend'
+    },
+    year: '2026',
+    timeline: {
+      es: '2 meses (octubre a diciembre de 2026)',
+      en: '2 months (October to December 2026)'
+    },
+    roleBusiness: {
+      es: 'Diseño de producto, app de iPhone y servidor',
+      en: 'Product design, iPhone app and server'
+    },
+    roleTech: {
+      es: 'Diseño de producto, iOS (SwiftUI) y backend (FastAPI)',
+      en: 'Product design, iOS (SwiftUI) and backend (FastAPI)'
+    },
+    liveUrl: 'https://ayeapps.com/es/kitchen',
+    heroTaglineBusiness: {
+      es: 'Una app para dejar el papel y las libretas: saber cuánto cuesta cada pastel, llevar los pedidos y ver cómo va el mes.',
+      en: 'An app to leave paper and notebooks behind: know what every cake really costs, keep track of orders and see how the month is going.'
+    },
+    heroTaglineTech: {
+      es: 'SwiftUI con Swift 6, dominio en un paquete SwiftPM con 169 pruebas, dinero en centavos enteros y respaldo automático en FastAPI + MongoDB.',
+      en: 'SwiftUI with Swift 6, domain logic in a SwiftPM package with 169 tests, money in integer cents and automatic backup on FastAPI + MongoDB.'
+    },
+    techBadge: { es: 'Local-first · Swift 6', en: 'Local-first · Swift 6' },
+    overviewBusiness: {
+      es: 'La novia y la mamá de Alberto emprenden juntas: hacen y venden pasteles y cupcakes desde cero, por pedido, desde casa. Llevaban todo en papel y libretas: recetas, precios de ingredientes, pedidos y anticipos. Necesitaban una forma fácil de dejar el papel, tener todo registrado y poder llevar su negocio. AyeKitchen nació para ellas.',
+      en: 'Alberto\'s girlfriend and his mom run a business together: they bake and sell cakes and cupcakes from scratch, to order, from home. They kept everything on paper and in notebooks: recipes, ingredient prices, orders and deposits. They needed an easy way to leave paper behind, have everything recorded and run their business. AyeKitchen was born for them.',
+    },
+    overviewTech: {
+      es: 'App nativa de iPhone en SwiftUI con Swift 6. La lógica de dominio vive en un paquete SwiftPM (KitchenKit) con 169 pruebas. Los datos viven en el teléfono y un servidor FastAPI + MongoDB en Docker solo autentica y guarda respaldos.',
+      en: 'Native iPhone app in SwiftUI with Swift 6. Domain logic lives in a SwiftPM package (KitchenKit) with 169 tests. Data lives on the phone and a FastAPI + MongoDB server in Docker only authenticates and stores backups.',
+    },
+    challengeBusiness: {
+      es: 'La novia y la mamá de Alberto emprenden juntas: hacen y venden pasteles y cupcakes desde cero, por pedido, desde casa. Llevaban todo en papel y libretas, y necesitaban una forma fácil de dejar el papel, tener todo registrado y poder llevar su negocio. No sabían cuánto les costaba de verdad cada pastel. Los precios cambian en Walmart, Costco y el mercado; las recetas están en tazas y cucharadas pero se compra por peso o por pieza; los pedidos llegan por mensaje con fecha de entrega y a veces con anticipo. En papel se pierden datos y las cuentas se hacen a mano.',
+      en: 'Alberto\'s girlfriend and his mom run a business together: they bake and sell cakes and cupcakes from scratch, to order, from home. They kept everything on paper and in notebooks, and needed an easy way to stop using paper, keep everything recorded and run their business. They did not know what each cake really cost them. Prices change at Walmart, Costco and the market; recipes are written in cups and spoons but ingredients are bought by weight or piece; orders arrive by message with a delivery date and sometimes a deposit. On paper data gets lost and the math is done by hand.',
+    },
+    challengeTech: {
+      es: 'Convertir unidades de cocina (tazas, cucharadas) a gramos, mililitros o piezas según cada ingrediente; resolver subrecetas y costos fijos sin errores de redondeo; y que todo funcione sin internet, con los datos protegidos por un respaldo.',
+      en: 'Convert kitchen units (cups, spoons) to grams, milliliters or pieces per ingredient; resolve sub-recipes and fixed costs without rounding errors; and keep everything working offline, with the data protected by a backup.',
+    },
+    solutionBusiness: {
+      es: 'Una app de iPhone en español de México, amable y sin lenguaje técnico ("Te cuesta", "Te sugerimos cobrar"). Tiene un catálogo de ingredientes con marcas, tiendas, tamaño de paquete y precio; recetas con subrecetas (betún, relleno) y costos fijos (caja, gas); costo por receta, por porción y por pieza con precio sugerido; pedidos con estados, anticipos y pagos; finanzas del mes (cobrado, por cobrar, gastos); e inventario con mermas, lista y modo compras que actualiza precios. Incluye fotos de recetas y consejos dentro de la app. Todo funciona sin internet.',
+      en: 'An iPhone app in Mexican Spanish, friendly and free of technical jargon ("It costs you", "We suggest charging"). It has an ingredient catalog with brands, stores, package size and price; recipes with sub-recipes (frosting, filling) and fixed costs (box, gas); cost per recipe, portion and piece with a suggested price; orders with statuses, deposits and payments; monthly finances (collected, pending, expenses); and inventory with waste, a list and a shopping mode that updates prices. It includes recipe photos and tips inside the app. Everything works offline.',
+    },
+    solutionTech: {
+      es: 'SwiftUI con Swift 6 y la lógica de dominio en KitchenKit (SwiftPM, 169 pruebas). El dinero se maneja en centavos enteros con un solo redondeo por total. Es local-first: los datos viven en el teléfono en un JSON con el mismo formato que el respaldo, y el servidor (FastAPI + MongoDB en Docker) solo autentica y guarda los últimos 5 respaldos automáticos, comprimidos. La cuenta única Aye usa SSO con JWT compartido entre las apps de AyeApps, con Sign in with Apple; App Attest protege la creación de cuenta y el acceso con correo desde el iPhone. La eliminación de cuenta y de datos se hace desde la app.',
+      en: 'SwiftUI with Swift 6 and domain logic in KitchenKit (SwiftPM, 169 tests). Money is handled in integer cents with a single rounding per total. It is local-first: data lives on the phone in a JSON file with the same format as the backup, and the server (FastAPI + MongoDB in Docker) only authenticates and stores the latest 5 automatic, compressed backups. The single Aye account uses SSO with a JWT shared across AyeApps apps, with Sign in with Apple; App Attest protects account creation and email sign-in from the iPhone. Account and data deletion are available inside the app.',
+    },
+    metricsHeadingBusiness: {
+      badge: { es: 'Lo que importa', en: 'What matters' },
+      title: { es: 'Cuentas claras para un negocio hecho en casa', en: 'Clear numbers for a business made at home' }
+    },
+    metricsHeadingTech: {
+      badge: { es: 'Datos técnicos', en: 'Technical facts' },
+      title: { es: 'Dominio probado, dinero exacto y sin conexión', en: 'Tested domain, exact money and offline-first' }
+    },
+    metrics: [
+      {
+        value: '169',
+        labelBusiness: { es: 'Pruebas automáticas', en: 'Automated tests' },
+        labelTech: { es: 'Pruebas del dominio', en: 'Domain tests' },
+        detailBusiness: {
+          es: 'Los cálculos de costos y cobros se revisan solos para que las cuentas salgan bien.',
+          en: 'Cost and payment calculations are checked automatically so the numbers come out right.'
+        },
+        detailTech: { es: 'Paquete KitchenKit en SwiftPM con 169 pruebas', en: 'KitchenKit SwiftPM package with 169 tests' }
+      },
+      {
+        value: '100 %',
+        labelBusiness: { es: 'Funciona sin internet', en: 'Works offline' },
+        labelTech: { es: 'Funciones sin conexión', en: 'Offline features' },
+        detailBusiness: {
+          es: 'En la cocina o en el súper, todas las funciones están disponibles aunque no haya señal.',
+          en: 'In the kitchen or at the store, every feature is available even without signal.'
+        },
+        detailTech: { es: 'Datos locales en JSON con el formato del respaldo', en: 'Local JSON data using the backup format' }
+      },
+      {
+        value: '1 ¢',
+        labelBusiness: { es: 'Dinero exacto', en: 'Exact money' },
+        labelTech: { es: 'Precisión en centavos', en: 'Cent-level precision' },
+        detailBusiness: {
+          es: 'Los costos y los totales cuadran al centavo.',
+          en: 'Costs and totals add up to the cent.'
+        },
+        detailTech: { es: 'Centavos enteros con un solo redondeo por total', en: 'Integer cents with a single rounding per total' }
+      },
+      {
+        value: '5',
+        labelBusiness: { es: 'Respaldos automáticos', en: 'Automatic backups' },
+        labelTech: { es: 'Respaldos por cuenta', en: 'Backups per account' },
+        detailBusiness: {
+          es: 'Si cambian de teléfono o lo pierden, sus recetas y pedidos siguen a salvo.',
+          en: 'If they switch phones or lose one, their recipes and orders stay safe.'
+        },
+        detailTech: { es: 'Últimos 5 respaldos comprimidos en MongoDB', en: 'Latest 5 compressed backups in MongoDB' }
+      }
+    ],
+    modules: [
+      {
+        index: '01',
+        title: { es: 'Costeo de recetas', en: 'Recipe costing' },
+        descBusiness: {
+          es: 'Cada receta dice cuánto te cuesta por receta, por porción y por pieza, y te sugiere cuánto cobrar. Las tazas y cucharadas se convierten solas a gramos, mililitros o piezas, y puedes usar subrecetas como el betún o el relleno, además de costos fijos como la caja o el gas.',
+          en: 'Every recipe tells you what it costs per recipe, portion and piece, and suggests what to charge. Cups and spoons are converted automatically to grams, milliliters or pieces, and you can use sub-recipes such as frosting or filling, plus fixed costs such as the box or gas.'
+        },
+        descTech: {
+          es: 'Catálogo de ingredientes con marca, tienda, tamaño de paquete y precio; conversiones de cocina por ingrediente; subrecetas anidadas y costos fijos, todo en el paquete KitchenKit con aritmética en centavos enteros.',
+          en: 'Ingredient catalog with brand, store, package size and price; per-ingredient kitchen conversions; nested sub-recipes and fixed costs, all in the KitchenKit package with integer-cent arithmetic.'
+        },
+        businessBenefit: {
+          es: 'Saber cuánto cobrar sin sacar cuentas a mano.',
+          en: 'Know what to charge without doing the math by hand.'
+        },
+        specs: ['KitchenKit', 'Subrecetas', 'Conversiones', 'Centavos enteros']
+      },
+      {
+        index: '02',
+        title: { es: 'Pedidos y finanzas', en: 'Orders and finances' },
+        descBusiness: {
+          es: 'Cada pedido tiene su fecha de entrega, su estado, sus anticipos y sus pagos. El mes se resume en cuánto se cobró, cuánto falta por cobrar y cuánto se gastó.',
+          en: 'Every order has its delivery date, status, deposits and payments. The month is summarized as what was collected, what is still pending and what was spent.'
+        },
+        descTech: {
+          es: 'Modelo de pedidos con estados, anticipos y pagos parciales; agregados mensuales de cobrado, por cobrar y gastos calculados en el dominio y cubiertos por pruebas.',
+          en: 'Order model with statuses, deposits and partial payments; monthly aggregates for collected, pending and expenses computed in the domain layer and covered by tests.'
+        },
+        businessBenefit: {
+          es: 'Ningún pedido ni anticipo se pierde entre mensajes y libretas.',
+          en: 'No order or deposit gets lost between messages and notebooks.'
+        },
+        specs: ['Pedidos', 'Anticipos', 'Finanzas del mes', 'Estados']
+      },
+      {
+        index: '03',
+        title: { es: 'Inventario y compras', en: 'Inventory and shopping' },
+        descBusiness: {
+          es: 'El inventario lleva lo que hay, las mermas y una lista de compras. En el modo compras se actualizan los precios mientras se está en la tienda, y los costos de las recetas se ajustan.',
+          en: 'Inventory tracks what is on hand, waste and a shopping list. In shopping mode prices are updated while at the store, and recipe costs adjust accordingly.'
+        },
+        descTech: {
+          es: 'Inventario con mermas y lista de compras; el modo compras escribe precios al catálogo y el costeo se recalcula desde el dominio.',
+          en: 'Inventory with waste and a shopping list; shopping mode writes prices into the catalog and costing is recalculated from the domain layer.'
+        },
+        businessBenefit: {
+          es: 'Los costos siguen la realidad de los precios de la tienda.',
+          en: 'Costs follow the reality of store prices.'
+        },
+        specs: ['Inventario', 'Mermas', 'Lista de compras', 'Modo compras']
+      },
+      {
+        index: '04',
+        title: { es: 'Local-first y respaldo', en: 'Local-first and backup' },
+        descBusiness: {
+          es: 'Todo funciona sin internet porque los datos viven en el teléfono. Con la cuenta Aye se respaldan solos en la nube, y la cuenta y los datos se pueden eliminar desde la app.',
+          en: 'Everything works offline because data lives on the phone. With the Aye account it backs itself up to the cloud, and the account and data can be deleted from inside the app.'
+        },
+        descTech: {
+          es: 'JSON local con el mismo formato que el respaldo; FastAPI + MongoDB en Docker guardan los últimos 5 respaldos comprimidos; Sign in with Apple y App Attest para crear cuenta y entrar con correo desde el iPhone.',
+          en: 'Local JSON with the same format as the backup; FastAPI + MongoDB in Docker keep the latest 5 compressed backups; Sign in with Apple and App Attest for account creation and email sign-in from the iPhone.'
+        },
+        businessBenefit: {
+          es: 'Trabajan sin conexión y sus datos siempre tienen respaldo.',
+          en: 'They work offline and their data always has a backup.'
+        },
+        specs: ['Local-first', 'FastAPI', 'MongoDB', 'App Attest']
+      }
+    ],
+    architectureLayers: [
+      {
+        layer: 'iOS Layer',
+        title: { es: 'App nativa en SwiftUI', en: 'Native SwiftUI app' },
+        techs: ['SwiftUI', 'Swift 6'],
+        description: {
+          es: 'Interfaz en español de México con datos locales en el teléfono y respaldo automático.',
+          en: 'Mexican Spanish interface with local data on the phone and automatic backup.'
+        }
+      },
+      {
+        layer: 'Domain Layer',
+        title: { es: 'Dominio en KitchenKit', en: 'Domain in KitchenKit' },
+        techs: ['SwiftPM', 'KitchenKit', '169 tests'],
+        description: {
+          es: 'Costeo, conversiones, pedidos y finanzas en un paquete probado, con dinero en centavos enteros.',
+          en: 'Costing, conversions, orders and finances in a tested package, with money in integer cents.'
+        }
+      },
+      {
+        layer: 'Backend Layer',
+        title: { es: 'Servidor de respaldo', en: 'Backup server' },
+        techs: ['FastAPI', 'MongoDB', 'Docker'],
+        description: {
+          es: 'Autentica y guarda los últimos 5 respaldos automáticos, comprimidos.',
+          en: 'Authenticates and stores the latest 5 automatic, compressed backups.'
+        }
+      },
+      {
+        layer: 'Identity Layer',
+        title: { es: 'Cuenta única Aye', en: 'Single Aye account' },
+        techs: ['aye-auth', 'Sign in with Apple', 'App Attest', 'JWT'],
+        description: {
+          es: 'SSO con JWT compartido entre las apps de AyeApps; App Attest protege la creación de cuenta y el acceso con correo desde el iPhone.',
+          en: 'SSO with a JWT shared across AyeApps apps; App Attest protects account creation and email sign-in from the iPhone.'
+        }
+      }
+    ]
   }
 }

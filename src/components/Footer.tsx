@@ -17,6 +17,7 @@ type Dict = {
     nav_title?: string
     status_badge?: string
     apps?: {
+      kitchen: { name: string; desc: string; tag: string }
       video: { name: string; desc: string; tag: string }
       tasks: { name: string; desc: string; tag: string }
       finance: { name: string; desc: string; tag: string }
@@ -33,28 +34,39 @@ export default function Footer({ dict, lang }: { dict: Dict; lang: string }) {
 
   const ecosystemApps = [
     {
+      name: f.apps?.kitchen?.name || 'AyeKitchen',
+      desc: f.apps?.kitchen?.desc || (lang === 'es' ? 'Costos y pedidos para reposteras' : 'Costs and orders for home bakers'),
+      tag: f.apps?.kitchen?.tag || (lang === 'es' ? 'Repostería' : 'Bakery'),
+      url: `/${lang}/kitchen`,
+      internal: true,
+    },
+    {
       name: f.apps?.video.name || 'AyeVideoDownloader',
       desc: f.apps?.video.desc || (lang === 'es' ? 'Descargador Multimedia 4K & MP3' : '4K Multimedia & MP3 Downloader'),
       tag: f.apps?.video.tag || '4K · MP3',
       url: 'https://video.ayeapps.com',
+      internal: false,
     },
     {
       name: f.apps?.tasks.name || 'AyeTasks',
       desc: f.apps?.tasks.desc || (lang === 'es' ? 'Gestor de Proyectos & Tiempo' : 'Project & Time Management'),
       tag: f.apps?.tasks.tag || 'Productividad',
       url: 'https://tasks.ayeapps.com',
+      internal: false,
     },
     {
       name: f.apps?.finance.name || 'AyeFinance',
       desc: f.apps?.finance.desc || (lang === 'es' ? 'Flujo de Caja & Finanzas' : 'Cash Flow & Financial Intelligence'),
       tag: f.apps?.finance.tag || 'Fintech',
       url: 'https://finance.ayeapps.com',
+      internal: false,
     },
     {
       name: f.apps?.auth.name || 'AyeAuth',
       desc: f.apps?.auth.desc || (lang === 'es' ? 'Identidad & Seguridad' : 'Unified Identity & Security'),
       tag: f.apps?.auth.tag || 'SSO · JWT',
       url: 'https://accounts.ayeapps.com',
+      internal: false,
     },
   ]
 
@@ -97,14 +109,12 @@ export default function Footer({ dict, lang }: { dict: Dict; lang: string }) {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {ecosystemApps.map((app) => (
-                <a
-                  key={app.url}
-                  href={app.url}
-                  target="_blank"
-                  rel="noopener"
-                  className="group flex flex-col justify-between p-3 rounded-xs border border-[var(--border)] hover:border-[var(--accent-amber-border)] bg-[var(--surface-raised)]/60 hover:bg-[var(--surface-raised)] transition-all duration-200 card-lift"
-                >
+              {ecosystemApps.map((app) => {
+                const cardClass =
+                  "group flex flex-col justify-between p-3 rounded-xs border border-[var(--border)] hover:border-[var(--accent-amber-border)] bg-[var(--surface-raised)]/60 hover:bg-[var(--surface-raised)] transition-all duration-200 card-lift"
+
+                const content = (
+                  <>
                   <div className="flex items-center justify-between gap-1 mb-1">
                     <span className="text-xs font-semibold text-[var(--foreground)] group-hover:text-[var(--accent-amber)] transition-colors truncate">
                       {app.name}
@@ -119,8 +129,18 @@ export default function Footer({ dict, lang }: { dict: Dict; lang: string }) {
                   <p className="text-[10.5px] text-[var(--muted)] line-clamp-1 group-hover:text-[var(--foreground)]/80 transition-colors">
                     {app.desc}
                   </p>
-                </a>
-              ))}
+                  </>
+                )
+                return app.internal ? (
+                  <Link key={app.url} href={app.url} className={cardClass}>
+                    {content}
+                  </Link>
+                ) : (
+                  <a key={app.url} href={app.url} target="_blank" rel="noopener" className={cardClass}>
+                    {content}
+                  </a>
+                )
+              })}
             </div>
           </div>
 

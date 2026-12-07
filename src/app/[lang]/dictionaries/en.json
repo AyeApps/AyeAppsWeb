@@ -39,7 +39,9 @@
     "filter_macos": "macOS & DSP",
     "view_case": "View case study",
     "view_github": "View repository",
-    "view_live": "Visit platform"
+    "view_live": "Visit platform",
+    "legacy_title": "Legacy",
+    "legacy_sub": "Earlier projects and paused products."
   },
   "services_page": {
     "badge": "Software Engineering & Cloud",
@@ -230,6 +232,11 @@
     "nav_title": "Navigation",
     "status_badge": "Production Platforms",
     "apps": {
+      "kitchen": {
+        "name": "AyeKitchen",
+        "desc": "Costs and orders for home bakers",
+        "tag": "Bakery"
+      },
       "video": {
         "name": "AyeVideoDownloader",
         "desc": "4K Multimedia & MP3 Downloader",

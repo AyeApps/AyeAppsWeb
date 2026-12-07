@@ -14,6 +14,8 @@ export interface Project {
   liveUrl?: string
   githubUrl?: string
   mockupType?: 'browser' | 'mobile' | 'terminal'
+  legacy?: boolean
+  internalPath?: string
 }
 
 export const PROJECTS: Project[] = [
@@ -53,6 +55,40 @@ export const PROJECTS: Project[] = [
     mockupType: 'browser',
   },
   {
+    id: 'ayekitchen',
+    slug: 'ayekitchen',
+    title: 'AyeKitchen',
+    category: 'product',
+    categoryLabel: { es: 'App iOS · Local-first con respaldo en la nube', en: 'iOS App · Local-first with cloud backup' },
+    tagline: {
+      es: 'Costeo de recetas, pedidos, finanzas e inventario para reposteras que trabajan desde casa. Todo se calcula en el teléfono y funciona sin internet.',
+      en: 'Recipe costing, orders, finances and inventory for home bakers. Everything is calculated on the phone and works offline.',
+    },
+    description: {
+      es: 'App nativa de iPhone que saca el costo real de cada receta con los precios de las tiendas donde se compra: convierte tazas y cucharadas a gramos, admite subrecetas y sugiere cuánto cobrar. Lleva pedidos con anticipos, finanzas del mes, inventario con mermas y un modo compras que actualiza precios. Los datos viven en el teléfono y se respaldan solos en la nube con la cuenta Aye.',
+      en: 'Native iPhone app that calculates the real cost of every recipe from the prices of the stores where ingredients are bought: it converts cups and spoons to grams, supports sub-recipes and suggests what to charge. It tracks orders with deposits, monthly finances, inventory with waste and a shopping mode that updates prices. Data lives on the phone and backs itself up to the cloud with the Aye account.',
+    },
+    highlights: {
+      es: [
+        'Costeo exacto en centavos con subrecetas y conversiones de cocina',
+        'Pedidos, anticipos, finanzas del mes e inventario con mermas',
+        'Local-first: funciona sin internet, con respaldo automático',
+        'Paquete SwiftPM con más de 160 pruebas del dominio',
+      ],
+      en: [
+        'Exact cent-level costing with sub-recipes and kitchen conversions',
+        'Orders, deposits, monthly finances and inventory with waste',
+        'Local-first: works offline with automatic backup',
+        'SwiftPM domain package with 160+ tests',
+      ],
+    },
+    technologies: ['SwiftUI', 'Swift 6', 'SwiftPM', 'App Attest', 'FastAPI', 'MongoDB', 'Docker'],
+    year: '2026',
+    role: { es: 'Diseño de producto, iOS y backend', en: 'Product design, iOS and backend' },
+    mockupType: 'mobile',
+    internalPath: '/kitchen',
+  },
+  {
     id: 'ayetasks',
     slug: 'ayetasks',
     title: 'AyeTasks',
@@ -86,6 +122,7 @@ export const PROJECTS: Project[] = [
     liveUrl: 'https://tasks.ayeapps.com',
     githubUrl: 'https://github.com/ayeapps/AyeTasks',
     mockupType: 'mobile',
+    legacy: true,
   },
   {
     id: 'aye-video-downloader',
@@ -121,6 +158,7 @@ export const PROJECTS: Project[] = [
     liveUrl: 'https://video.ayeapps.com',
     githubUrl: 'https://github.com/ayeapps/AyeVideoDownloader',
     mockupType: 'terminal',
+    legacy: true,
   },
   {
     id: 'ayefinance',
@@ -156,5 +194,6 @@ export const PROJECTS: Project[] = [
     liveUrl: 'https://finance.ayeapps.com',
     githubUrl: 'https://github.com/ayeapps/AyeFinance',
     mockupType: 'mobile',
+    legacy: true,
   },
 ]
