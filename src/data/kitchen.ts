@@ -35,12 +35,8 @@ export interface KitchenCopy {
   faq: {
     title: string
     items: { q: string; a: string }[]
-    contactQ: string
-    contactBefore: string
-    contactMiddle: string
-    contactWhatsapp: string
-    contactAfter: string
   }
+  support: { title: string; text: string; emailLabel: string; whatsappLabel: string; note: string }
   closing: { title: string; privacy: string; support: string; contact: string }
 }
 
@@ -133,11 +129,13 @@ export const kitchen: Record<'es' | 'en', KitchenCopy> = {
           a: 'En la app, toca el ícono de tu cuenta en Inicio. Tienes dos opciones: «Borrar mis datos de AyeKitchen» borra tus recetas, pedidos y respaldos, pero conserva tu cuenta Aye; «Eliminar mi cuenta Aye» borra todo, incluida la cuenta que usas en las demás apps de AyeApps. Las dos son definitivas.',
         },
       ],
-      contactQ: 'Tengo un problema o una idea',
-      contactBefore: 'Escríbenos a ',
-      contactMiddle: ' o por ',
-      contactWhatsapp: 'WhatsApp',
-      contactAfter: ' y te respondemos en menos de 24 horas.',
+    },
+    support: {
+      title: '¿Necesitas ayuda?',
+      text: 'Si algo no funciona como esperas, tienes una duda o se te ocurre una idea para la app, escríbenos. Te contesta directamente quien hace AyeKitchen, en menos de 24 horas.',
+      emailLabel: 'Escríbenos por correo',
+      whatsappLabel: 'Mándanos un WhatsApp',
+      note: 'Si es un problema, cuéntanos qué estabas haciendo cuando pasó y, si puedes, manda una captura de pantalla. Así lo resolvemos más rápido.',
     },
     closing: {
       title: 'Haz tus cuentas en minutos, no en una libreta.',
@@ -234,11 +232,13 @@ export const kitchen: Record<'es' | 'en', KitchenCopy> = {
           a: 'In the app, tap your account icon on "Inicio". You have two options: "Borrar mis datos de AyeKitchen" deletes your recipes, orders and backups but keeps your Aye account; "Eliminar mi cuenta Aye" deletes everything, including the account you use in the other AyeApps apps. Both are permanent.',
         },
       ],
-      contactQ: 'I have a problem or an idea',
-      contactBefore: 'Write to us at ',
-      contactMiddle: ' or on ',
-      contactWhatsapp: 'WhatsApp',
-      contactAfter: ' and we will reply within 24 hours.',
+    },
+    support: {
+      title: 'Need help?',
+      text: 'If something does not work as expected, you have a question or an idea for the app, write to us. The person who builds AyeKitchen answers directly, within 24 hours.',
+      emailLabel: 'Email us',
+      whatsappLabel: 'Message us on WhatsApp',
+      note: 'If it is a problem, tell us what you were doing when it happened and, if you can, send a screenshot. That helps us fix it faster.',
     },
     closing: {
       title: 'Do your math in minutes, not in a notebook.',

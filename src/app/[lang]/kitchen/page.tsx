@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowRight, Calculator, Camera, ClipboardList, Cloud, Package, Wallet, WifiOff } from 'lucide-react'
+import { ArrowRight, Calculator, Camera, ClipboardList, Cloud, LifeBuoy, Mail, MessageCircle, Package, Wallet, WifiOff } from 'lucide-react'
 import { getDictionary, hasLocale } from '../dictionaries'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -217,13 +217,49 @@ export default async function KitchenPage({ params }: PageProps) {
           </div>
         </section>
 
-        {/* Soporte / FAQ */}
+        {/* Soporte + FAQ */}
         <section
           id="soporte"
-          aria-labelledby="kitchen-faq"
+          aria-labelledby="kitchen-support"
           className="scroll-mt-24 border-t border-[var(--border)] bg-[var(--surface-alt)] px-4 py-16 sm:px-6 sm:py-24"
         >
           <div className="mx-auto max-w-3xl">
+            <ScrollReveal>
+              <div className="mb-16 rounded-2xl border border-[var(--accent-amber-border)] bg-[var(--surface-raised)] p-6 sm:p-10">
+                <span className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-amber-subtle)] text-[var(--accent-amber)]">
+                  <LifeBuoy className="h-6 w-6" aria-hidden="true" />
+                </span>
+                <h2 id="kitchen-support" className="mb-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+                  {t.support.title}
+                </h2>
+                <p className="mb-8 leading-relaxed text-[var(--muted)]">{t.support.text}</p>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <a
+                    href="mailto:contact@ayeapps.com?subject=Soporte%20AyeKitchen"
+                    className={`flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--accent-amber-border)] ${focusRing}`}
+                  >
+                    <Mail className="h-5 w-5 shrink-0 text-[var(--accent-amber)]" aria-hidden="true" />
+                    <span className="min-w-0">
+                      <span className="block text-sm text-[var(--muted)]">{t.support.emailLabel}</span>
+                      <span className="block truncate font-semibold">contact@ayeapps.com</span>
+                    </span>
+                  </a>
+                  <a
+                    href="https://wa.me/524421071561"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--accent-amber-border)] ${focusRing}`}
+                  >
+                    <MessageCircle className="h-5 w-5 shrink-0 text-[var(--accent-amber)]" aria-hidden="true" />
+                    <span className="min-w-0">
+                      <span className="block text-sm text-[var(--muted)]">{t.support.whatsappLabel}</span>
+                      <span className="block truncate font-semibold">+52 442 107 1561</span>
+                    </span>
+                  </a>
+                </div>
+                <p className="mt-6 text-sm leading-relaxed text-[var(--muted)]">{t.support.note}</p>
+              </div>
+            </ScrollReveal>
             <ScrollReveal>
               <h2 id="kitchen-faq" className="mb-10 text-3xl font-extrabold tracking-tight sm:text-4xl">
                 {t.faq.title}
@@ -243,30 +279,6 @@ export default async function KitchenPage({ params }: PageProps) {
                   <p className="mt-3 leading-relaxed text-[var(--muted)]">{item.a}</p>
                 </details>
               ))}
-              <details className="group rounded-2xl border border-[var(--border)] bg-[var(--surface-raised)] px-6 py-4">
-                <summary className={`cursor-pointer list-none rounded-lg text-lg font-semibold ${focusRing}`}>
-                  {t.faq.contactQ}
-                </summary>
-                <p className="mt-3 leading-relaxed text-[var(--muted)]">
-                  {t.faq.contactBefore}
-                  <a
-                    href="mailto:contact@ayeapps.com"
-                    className={`font-medium text-[var(--foreground)] underline underline-offset-4 ${focusRing}`}
-                  >
-                    contact@ayeapps.com
-                  </a>
-                  {t.faq.contactMiddle}
-                  <a
-                    href="https://wa.me/524421071561"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`font-medium text-[var(--foreground)] underline underline-offset-4 ${focusRing}`}
-                  >
-                    {t.faq.contactWhatsapp}
-                  </a>
-                  {t.faq.contactAfter}
-                </p>
-              </details>
             </div>
           </div>
         </section>
