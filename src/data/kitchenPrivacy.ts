@@ -26,7 +26,7 @@ const ul = (...items: PrivacyPart[][]): PrivacyBlock => ({ type: 'ul', items })
 export const KITCHEN_PRIVACY: Record<'es' | 'en', PrivacyDoc> = {
   es: {
     title: 'Aviso de privacidad de AyeKitchen',
-    updated: 'Última actualización: 7 de diciembre de 2026',
+    updated: 'Última actualización: 8 de diciembre de 2026',
     sections: [
       {
         heading: 'Quién es responsable',
@@ -51,7 +51,7 @@ export const KITCHEN_PRIVACY: Record<'es' | 'en', PrivacyDoc> = {
             [
               b('Lo que tú capturas en la app:'),
               t(
-                ' ingredientes, marcas, tiendas y precios, recetas, pedidos, pagos, gastos, inventario, tus clientes (nombre y, si quieres, teléfono y notas) y fotos de referencia opcionales.'
+                ' ingredientes, marcas, tiendas y puestos (con su zona y, si tú lo pides, su ubicación en el mapa) y precios, recetas, pedidos, pagos, gastos, inventario, tus clientes (nombre y, si quieres, teléfono y notas) y fotos de referencia opcionales.'
               ),
             ],
             [
@@ -144,6 +144,16 @@ export const KITCHEN_PRIVACY: Record<'es' | 'en', PrivacyDoc> = {
         ],
       },
       {
+        heading: 'Ubicación',
+        blocks: [
+          p(
+            t(
+              'La app pide acceso a tu ubicación solo cuando tocas "Usar mi ubicación" para marcar dónde queda una tienda o un puesto. Usa tu ubicación una vez, en ese momento: no la sigue ni la usa en segundo plano. Solo se guarda el punto en el mapa de esa tienda o puesto (latitud y longitud), en tu teléfono y en tu respaldo. No la usamos para publicidad ni la compartimos. Puedes quitar el punto de cualquier tienda o puesto cuando quieras, o negar el permiso y seguir usando la app con normalidad.'
+            )
+          ),
+        ],
+      },
+      {
         heading: 'Menores de edad',
         blocks: [p(t('AyeKitchen no está dirigida a menores de 13 años.'))],
       },
@@ -161,7 +171,7 @@ export const KITCHEN_PRIVACY: Record<'es' | 'en', PrivacyDoc> = {
   },
   en: {
     title: 'AyeKitchen Privacy Policy',
-    updated: 'Last updated: December 7, 2026',
+    updated: 'Last updated: December 8, 2026',
     sections: [
       {
         heading: 'Who is responsible',
@@ -186,7 +196,7 @@ export const KITCHEN_PRIVACY: Record<'es' | 'en', PrivacyDoc> = {
             [
               b('What you enter in the app:'),
               t(
-                ' ingredients, brands, stores and prices, recipes, orders, payments, expenses, inventory, your customers (name and, if you wish, phone number and notes) and optional reference photos.'
+                ' ingredients, brands, stores and stalls (with their area and, if you ask for it, their location on the map) and prices, recipes, orders, payments, expenses, inventory, your customers (name and, if you wish, phone number and notes) and optional reference photos.'
               ),
             ],
             [
@@ -276,6 +286,16 @@ export const KITCHEN_PRIVACY: Record<'es' | 'en', PrivacyDoc> = {
           p(
             t(
               'The app asks for camera access only when you decide to add a reference photo. Photos are stored on your phone and in your backup.'
+            )
+          ),
+        ],
+      },
+      {
+        heading: 'Location',
+        blocks: [
+          p(
+            t(
+              'The app asks for access to your location only when you tap "Use my location" to mark where a store or stall is. It uses your location once, at that moment: it does not track it or use it in the background. Only the map point of that store or stall (latitude and longitude) is saved, on your phone and in your backup. We do not use it for advertising or share it. You can remove the point from any store or stall whenever you like, or deny the permission and keep using the app normally.'
             )
           ),
         ],
