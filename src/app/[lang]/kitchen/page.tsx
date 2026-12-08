@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowRight, Calculator, Camera, ClipboardList, Cloud, LifeBuoy, Mail, MessageCircle, Package, Smartphone, Wallet, WifiOff } from 'lucide-react'
+import { ArrowRight, Calculator, Camera, ClipboardList, Cloud, LifeBuoy, Mail, MessageCircle, Package, Wallet, WifiOff } from 'lucide-react'
 import { getDictionary, hasLocale } from '../dictionaries'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -54,25 +54,34 @@ export function generateStaticParams() {
   return [{ lang: 'es' }, { lang: 'en' }]
 }
 
-function DownloadButton({ soon, download }: { soon: string; download: string }) {
-  if (appStoreUrl === null) {
-    // Aún no hay ficha: un aviso de estado, no un botón desactivado.
-    return (
-      <p className="inline-flex w-fit items-center gap-2.5 rounded-full bg-[var(--accent-amber-subtle)] px-4 py-2.5 text-sm font-semibold text-[var(--foreground)]">
-        <Smartphone className="h-4 w-4 text-[var(--accent-amber)]" aria-hidden="true" />
-        {soon}
-      </p>
-    )
-  }
+function DownloadButton({ lang, download }: { lang: string; download: string }) {
+  // Insignia oficial de Apple: negra en claro, blanca en oscuro (sin modificarla; alto mínimo 40px).
+  const code = lang === 'en' ? 'en' : 'es'
   return (
     <a
       href={appStoreUrl}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--foreground)] px-8 py-4 text-base font-semibold text-[var(--foreground-inv)] transition-colors hover:bg-[var(--accent-amber)] hover:text-black sm:w-auto ${focusRing}`}
+      aria-label={download}
+      className={`inline-flex rounded-lg ${focusRing}`}
     >
-      <Smartphone className="h-5 w-5" aria-hidden="true" />
-      {download}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`/kitchen/badges/appstore-${code}-black.svg`}
+        alt={download}
+        width={160}
+        height={53}
+        className="h-[53px] w-auto [.dark_&]:hidden"
+      />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`/kitchen/badges/appstore-${code}-white.svg`}
+        alt=""
+        aria-hidden="true"
+        width={160}
+        height={53}
+        className="hidden h-[53px] w-auto [.dark_&]:block"
+      />
     </a>
   )
 }
@@ -105,29 +114,14 @@ export default async function KitchenPage({ params }: PageProps) {
               </h1>
               <p className="mb-8 max-w-xl text-[1.0625rem] leading-relaxed text-[var(--muted)] sm:text-lg">{t.hero.sub}</p>
               <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5">
-                {appStoreUrl === null ? (
-                  <>
-                    <a
-                      href="#funciones"
-                      className={`inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--foreground)] px-8 py-4 text-base font-semibold text-[var(--foreground-inv)] transition-colors hover:bg-[var(--accent-amber)] hover:text-black sm:w-auto ${focusRing}`}
-                    >
-                      {t.hero.secondary}
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
-                    <DownloadButton soon={t.hero.ctaSoon} download={t.hero.ctaDownload} />
-                  </>
-                ) : (
-                  <>
-                    <DownloadButton soon={t.hero.ctaSoon} download={t.hero.ctaDownload} />
-                    <a
-                      href="#funciones"
-                      className={`inline-flex w-full items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface-raised)] px-8 py-4 text-base font-medium transition-colors hover:border-[var(--accent-amber-border)] hover:bg-[var(--surface-alt)] sm:w-auto ${focusRing}`}
-                    >
-                      {t.hero.secondary}
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
-                  </>
-                )}
+                <DownloadButton lang={lang} download={t.hero.ctaDownload} />
+                <a
+                  href="#funciones"
+                  className={`inline-flex w-full items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface-raised)] px-8 py-4 text-base font-medium transition-colors hover:border-[var(--accent-amber-border)] hover:bg-[var(--surface-alt)] sm:w-auto ${focusRing}`}
+                >
+                  {t.hero.secondary}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
               </div>
             </ScrollReveal>
 
@@ -303,7 +297,7 @@ export default async function KitchenPage({ params }: PageProps) {
                 {t.closing.title}
               </h2>
               <div className="mb-8 flex justify-center">
-                <DownloadButton soon={t.hero.ctaSoon} download={t.hero.ctaDownload} />
+                <DownloadButton lang={lang} download={t.hero.ctaDownload} />
               </div>
               <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-[var(--muted)]">
                 <Link

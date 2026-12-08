@@ -1,5 +1,5 @@
-// Se llenará con https://apps.apple.com/mx/app/id6828682144 cuando Apple apruebe la app.
-export const appStoreUrl: string | null = null
+// Ficha aprobada en el App Store de México (2026-12-08).
+export const appStoreUrl = 'https://apps.apple.com/mx/app/ayekitchen-costos-y-pedidos/id6828682144'
 
 export type KitchenIcon = 'calculator' | 'clipboard' | 'wallet' | 'package' | 'wifi' | 'cloud' | 'camera'
 
