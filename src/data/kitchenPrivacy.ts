@@ -154,6 +154,31 @@ export const KITCHEN_PRIVACY: Record<'es' | 'en', PrivacyDoc> = {
         ],
       },
       {
+        heading: 'Notificaciones',
+        blocks: [
+          p(
+            t(
+              'AyeKitchen puede avisarte de cosas de tu negocio: las entregas del día, los ingredientes que te faltan para un pedido o los que están bajo el mínimo. Estos recordatorios se programan en tu teléfono con los datos que ya tienes ahí y no pasan por nuestros servidores. La app te pide permiso de notificaciones de iOS y en Ajustes eliges cuáles activar.'
+            )
+          ),
+          p(
+            t(
+              'Además puedes aceptar, de forma separada, avisos de AyeApps (actualizaciones y avisos importantes) y novedades o promociones. Si los aceptas, guardamos un token de notificaciones de Apple, un identificador aleatorio de tu instalación, la versión de la app y tu idioma, solo para enviártelos. No los ligamos a tu cuenta ni a los datos de tu negocio. Las promociones solo se envían si las aceptas, y puedes apagarlas en Ajustes o en los ajustes de iOS; al apagarlas borramos el token.'
+            )
+          ),
+        ],
+      },
+      {
+        heading: 'Avisos dentro de la app',
+        blocks: [
+          p(
+            t(
+              'Al abrir, la app consulta un archivo público de AyeApps con la versión más reciente y los avisos vigentes. Para elegir qué mostrarte solo enviamos la versión de tu app y tu idioma. Nuestro servidor ve tu dirección IP como cualquier sitio de internet, y no la usamos para identificarte ni para rastrearte.'
+            )
+          ),
+        ],
+      },
+      {
         heading: 'Menores de edad',
         blocks: [p(t('AyeKitchen no está dirigida a menores de 13 años.'))],
       },
@@ -296,6 +321,31 @@ export const KITCHEN_PRIVACY: Record<'es' | 'en', PrivacyDoc> = {
           p(
             t(
               'The app asks for access to your location only when you tap "Use my location" to mark where a store or stall is. It uses your location once, at that moment: it does not track it or use it in the background. Only the map point of that store or stall (latitude and longitude) is saved, on your phone and in your backup. We do not use it for advertising or share it. You can remove the point from any store or stall whenever you like, or deny the permission and keep using the app normally.'
+            )
+          ),
+        ],
+      },
+      {
+        heading: 'Notifications',
+        blocks: [
+          p(
+            t(
+              'AyeKitchen can notify you about things in your business: the day’s deliveries, ingredients you are missing for an order, or ingredients that are below your minimum. These reminders are scheduled on your phone using the data you already have there and do not go through our servers. The app asks for iOS notification permission, and in Settings you choose which ones to turn on.'
+            )
+          ),
+          p(
+            t(
+              'You can also opt in, separately, to AyeApps notices (updates and important announcements) and to news or promotions. If you opt in, we store an Apple notification token, a random identifier for your installation, the app version and your language, only to send them to you. We do not link them to your account or to your business data. Promotions are only sent if you accept them, and you can turn them off in Settings or in iOS settings; when you turn them off, we delete the token.'
+            )
+          ),
+        ],
+      },
+      {
+        heading: 'In-app notices',
+        blocks: [
+          p(
+            t(
+              'When it opens, the app checks a public AyeApps file for the latest version and any active notices. To choose what to show you, we send only your app version and your language. Our server sees your IP address like any website does, and we do not use it to identify or track you.'
             )
           ),
         ],
