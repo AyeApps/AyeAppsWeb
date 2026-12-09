@@ -113,6 +113,8 @@ export default function ProjectsShowcase({ dict, lang }: { dict: Dict; lang: 'es
                   <FatimaSkeleton lang={lang} />
                 ) : project.id === 'ayekitchen' ? (
                   <KitchenSkeleton lang={lang} />
+                ) : project.id === 'ayephotos' ? (
+                  <PhotosSkeleton lang={lang} />
                 ) : project.id === 'ayetasks' ? (
                   /* Interactive AyeTasks Recursive Tree Mockup */
                   <div className="space-y-2 font-mono text-[10px]">
@@ -400,6 +402,21 @@ export default function ProjectsShowcase({ dict, lang }: { dict: Dict; lang: 'es
                   )
                 }
 
+                // Producto con página propia en este sitio, sin caso de estudio
+                if (internalHref) {
+                  return (
+                    <div className="flex items-center justify-center pt-5 border-t border-[var(--border)]">
+                      <Link
+                        href={internalHref}
+                        className="btn-press inline-flex items-center justify-center gap-2 px-6 py-2.5 text-xs font-mono uppercase tracking-[0.12em] text-[var(--muted)] hover:text-[var(--foreground)] border border-[var(--border)] hover:border-[var(--border-strong)] bg-[var(--surface-alt)] hover:bg-[var(--surface)] rounded-xs transition-all mx-auto"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5 text-[var(--accent-amber)]" />
+                        <span>{p.view_live}</span>
+                      </Link>
+                    </div>
+                  )
+                }
+
                 // Proprietary enterprise without public links
                 return (
                   <div className="flex items-center justify-center pt-5 border-t border-[var(--border)]">
@@ -585,6 +602,49 @@ function KitchenSkeleton({ lang }: { lang: 'es' | 'en' }) {
                 <Bar className="h-2.5 w-9" />
               </div>
             ))}
+          </div>
+        </div>
+      </div>
+    </>
+  )
+}
+
+function PhotosSkeleton({ lang }: { lang: 'es' | 'en' }) {
+  return (
+    <>
+      <span className="sr-only">
+        {lang === 'es'
+          ? 'Ilustración de AyePhotos en un iPhone: una foto deslizándose hacia Se queda.'
+          : 'Illustration of AyePhotos on an iPhone: a photo being swiped to keep.'}
+      </span>
+      <div aria-hidden="true" className="relative h-[302px] overflow-hidden rounded-lg sm:h-[334px]">
+        {/* iPhone que asoma desde abajo */}
+        <div className="absolute left-1/2 top-5 h-[440px] w-[210px] -translate-x-1/2 rounded-[2.4rem] border-[5px] border-[var(--foreground)] bg-[var(--surface-raised)] p-3 pt-2.5 shadow-[0_24px_50px_-28px_var(--accent-amber-glow)] transition-transform duration-500 ease-out group-hover:-translate-y-1.5">
+          {/* Barra de estado e isla dinámica */}
+          <div className="mb-3 flex items-center justify-between px-1">
+            <Bar className="h-1 w-5 !bg-[var(--foreground)] opacity-60" />
+            <span className="h-3.5 w-14 rounded-full bg-[var(--foreground)]" />
+            <Bar className="h-1 w-6 !bg-[var(--foreground)] opacity-60" />
+          </div>
+          {/* Título */}
+          <span className="mb-3 block h-3 w-16 rounded-full bg-[var(--foreground)] opacity-80" />
+          {/* Pila de fotos: la de arriba va a medio deslizar */}
+          <div className="relative mb-3 h-[188px]">
+            <span className="absolute inset-x-1 bottom-0 top-2 rounded-xl bg-[var(--surface-alt)]" />
+            <div className="absolute inset-0 origin-bottom translate-x-3 rotate-[7deg] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--accent-amber-subtle)] transition-transform duration-500 ease-out group-hover:translate-x-6 group-hover:rotate-[11deg]">
+              <span className="absolute right-6 top-8 h-9 w-9 rounded-full bg-[var(--accent-amber)] opacity-70" />
+              <span className="absolute -bottom-8 -left-4 h-24 w-24 rotate-45 rounded-lg bg-[var(--accent-amber)] opacity-35" />
+              <span className="absolute -bottom-10 right-0 h-24 w-24 rotate-45 rounded-lg bg-[var(--accent-amber)] opacity-55" />
+              <span className="absolute left-2 top-2 rounded-full bg-[var(--surface-raised)] px-2 py-0.5 text-[8px] font-bold text-emerald-600">
+                {lang === 'es' ? 'Se queda' : 'Keep'}
+              </span>
+            </div>
+          </div>
+          {/* Botones de decisión */}
+          <div className="flex items-center justify-between px-2">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--accent-amber-subtle)] text-sm font-bold text-[var(--accent-amber)]">✕</span>
+            <Bar className="h-1 w-14" />
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-500/15 text-sm text-emerald-600">♥</span>
           </div>
         </div>
       </div>

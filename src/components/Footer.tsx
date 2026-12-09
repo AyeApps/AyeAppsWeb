@@ -41,6 +41,13 @@ export default function Footer({ dict, lang }: { dict: Dict; lang: string }) {
       internal: true,
     },
     {
+      name: 'AyePhotos',
+      desc: lang === 'es' ? 'Limpia tus fotos deslizando' : 'Clean your photos by swiping',
+      tag: lang === 'es' ? 'Fotos' : 'Photos',
+      url: `/${lang}/photos`,
+      internal: true,
+    },
+    {
       name: 'Fátima Reséndiz',
       desc: lang === 'es' ? 'Fotografía · Web, app iOS y CRM' : 'Photography · Web, iOS app & CRM',
       tag: lang === 'es' ? 'Cliente' : 'Client',

@@ -89,6 +89,38 @@ export const PROJECTS: Project[] = [
     internalPath: '/kitchen',
   },
   {
+    id: 'ayephotos',
+    slug: 'ayephotos',
+    title: 'AyePhotos',
+    category: 'product',
+    categoryLabel: { es: 'App iOS · Todo en el teléfono', en: 'iOS App · Fully on-device' },
+    tagline: {
+      es: 'Limpia la fototeca deslizando: a la derecha se queda, a la izquierda va a Por borrar. Nada se borra sin confirmar y las fotos nunca salen del teléfono.',
+      en: 'Clean your photo library by swiping: right keeps it, left sends it to the delete pile. Nothing is deleted without confirmation and photos never leave the phone.',
+    },
+    description: {
+      es: 'App nativa de iPhone para limpiar la fototeca en ratitos. Cada foto se decide con un gesto, se puede deshacer y lo marcado espera en una lista antes de borrarse con confirmación. Muestra cuánto espacio se ha liberado. Sin cuentas, sin servidor y sin analítica.',
+      en: 'Native iPhone app to clean up your photo library a little at a time. Each photo is decided with a swipe, can be undone, and marked photos wait in a list until you confirm deletion. It shows how much space you have freed. No accounts, no server, no analytics.',
+    },
+    highlights: {
+      es: [
+        'Deslizar para decidir, con deshacer',
+        'Nada se borra sin confirmación y hay 30 días para recuperar',
+        'Todo se queda en el teléfono: sin cuentas ni analítica',
+      ],
+      en: [
+        'Swipe to decide, with undo',
+        'Nothing is deleted without confirmation, with 30 days to recover',
+        'Everything stays on the phone: no accounts or analytics',
+      ],
+    },
+    technologies: ['SwiftUI', 'Swift 6', 'PhotoKit', 'TipKit', 'iOS 18'],
+    year: '2026',
+    role: { es: 'Diseño de producto e iOS', en: 'Product design and iOS' },
+    mockupType: 'mobile',
+    internalPath: '/photos',
+  },
+  {
     id: 'ayetasks',
     slug: 'ayetasks',
     title: 'AyeTasks',
