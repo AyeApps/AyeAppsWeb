@@ -1,29 +1,23 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowRight, Calculator, Camera, ClipboardList, Cloud, LifeBuoy, Mail, MessageCircle, Package, Wallet, WifiOff } from 'lucide-react'
+import { Nunito } from 'next/font/google'
+import { Mail, MessageCircle, Plus } from 'lucide-react'
 import { getDictionary, hasLocale } from '../dictionaries'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
-import ScrollReveal from '@/components/ScrollReveal'
-import FoodPattern from '@/components/kitchen/FoodPattern'
-import { appStoreUrl, kitchen, type KitchenIcon } from '@/data/kitchen'
+import CupsDemo from '@/components/kitchen/CupsDemo'
+import DownloadButton from '@/components/kitchen/DownloadButton'
+import Phone from '@/components/kitchen/Phone'
+import Tour from '@/components/kitchen/Tour'
+import styles from '@/components/kitchen/kitchen.module.css'
+import { kitchen } from '@/data/kitchen'
+
+// La letra redonda de la app.
+const nunito = Nunito({ subsets: ['latin'], weight: ['500', '600', '700', '800', '900'], variable: '--font-nunito' })
 
 interface PageProps {
   params: Promise<{ lang: string }>
 }
-
-const icons: Record<KitchenIcon, typeof Calculator> = {
-  calculator: Calculator,
-  clipboard: ClipboardList,
-  wallet: Wallet,
-  package: Package,
-  wifi: WifiOff,
-  cloud: Cloud,
-  camera: Camera,
-}
-
-const focusRing =
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)]'
 
 export async function generateMetadata({ params }: PageProps) {
   const { lang } = await params
@@ -54,267 +48,88 @@ export function generateStaticParams() {
   return [{ lang: 'es' }, { lang: 'en' }]
 }
 
-function DownloadButton({ lang, download }: { lang: string; download: string }) {
-  // Insignia oficial de Apple: negra en claro, blanca en oscuro (sin modificarla; alto mínimo 40px).
-  const code = lang === 'en' ? 'en' : 'es'
-  return (
-    <a
-      href={appStoreUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={download}
-      className={`inline-flex rounded-lg ${focusRing}`}
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={`/kitchen/badges/appstore-${code}-black.svg`}
-        alt={download}
-        width={160}
-        height={53}
-        className="h-[53px] w-auto [.dark_&]:hidden"
-      />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={`/kitchen/badges/appstore-${code}-white.svg`}
-        alt=""
-        aria-hidden="true"
-        width={160}
-        height={53}
-        className="hidden h-[53px] w-auto [.dark_&]:block"
-      />
-    </a>
-  )
-}
-
 export default async function KitchenPage({ params }: PageProps) {
   const { lang } = await params
   if (!hasLocale(lang)) notFound()
 
   const dict = await getDictionary(lang)
-  const t = kitchen[lang === 'en' ? 'en' : 'es']
+  const t = kitchen[lang]
+  const privacyHref = `/${lang}/kitchen/privacy`
 
   return (
     <>
       <Navbar dict={dict} lang={lang} />
-      <main id="main" className="font-business bg-[var(--surface)] text-[var(--foreground)]">
-        {/* Hero */}
-        <section
-          aria-labelledby="kitchen-hero"
-          className="relative flex min-h-screen min-h-[100dvh] flex-col justify-center overflow-hidden px-4 pt-20 pb-10 sm:px-6 sm:pt-24 sm:pb-12"
-        >
-          <FoodPattern />
-          <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-2">
-            <ScrollReveal>
-              <h1
-                id="kitchen-hero"
-                className="mb-5 text-[2.5rem] font-extrabold leading-[1.05] tracking-[-0.03em] sm:mb-6 sm:text-5xl lg:text-6xl"
-                style={{ textWrap: 'balance' } as React.CSSProperties}
-              >
-                {t.hero.title}
-              </h1>
-              <p className="mb-8 max-w-xl text-[1.0625rem] leading-relaxed text-[var(--muted)] sm:text-lg">{t.hero.sub}</p>
-              <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5">
-                <DownloadButton lang={lang} download={t.hero.ctaDownload} />
-                <a
-                  href="#funciones"
-                  className={`inline-flex w-full items-center justify-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface-raised)] px-8 py-4 text-base font-medium transition-colors hover:border-[var(--accent-amber-border)] hover:bg-[var(--surface-alt)] sm:w-auto ${focusRing}`}
-                >
-                  {t.hero.secondary}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      <main id="main" className={`${nunito.variable} ${styles.page}`}>
+        <Tour t={t} lang={lang} />
+
+        <CupsDemo t={t.cups} />
+
+        <section className={styles.home} aria-labelledby="kitchen-home">
+          <div className={`${styles.wrap} ${styles.homeGrid}`}>
+            <div className={styles.duo}>
+              <Phone screen="tu-negocio" alt={t.home.altBusiness} className={styles.duoBack} />
+              <Phone screen="sin-internet" alt={t.home.altOffline} className={styles.duoFront} />
+            </div>
+            <div>
+              <h2 id="kitchen-home" className={styles.h2}>{t.home.title}</h2>
+              <ul className={styles.claims}>
+                {t.home.claims.map((claim) => (
+                  <li key={claim.title}>
+                    <h3>{claim.title}</h3>
+                    <p>{claim.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* Soporte: esta ancla es la dirección que va en la App Store. */}
+        <section id="soporte" className={styles.support} aria-labelledby="kitchen-support">
+          <div className={`${styles.wrap} ${styles.supportGrid}`}>
+            <div className={styles.supportIntro}>
+              <h2 id="kitchen-support" className={styles.h2}>{t.support.title}</h2>
+              <p className={styles.lead}>{t.support.text}</p>
+              <div className={styles.contact}>
+                <a href="https://wa.me/524421071561" target="_blank" rel="noopener noreferrer" className={styles.whatsapp}>
+                  <MessageCircle aria-hidden="true" />
+                  {t.support.whatsappLabel}
+                </a>
+                <a href="mailto:contact@ayeapps.com?subject=Soporte%20AyeKitchen" className={styles.mail}>
+                  <Mail aria-hidden="true" />
+                  {t.support.emailLabel}
                 </a>
               </div>
-            </ScrollReveal>
-
-            <ScrollReveal
-              delay={120}
-              className="relative mx-auto mt-4 w-[66%] max-w-[17rem] translate-x-[18%] sm:max-w-[19rem] lg:mt-0 lg:w-full lg:max-w-[21rem] lg:translate-x-[18%]"
-            >
-              {/* Inicio, detrás e inclinado */}
-              <img
-                src="/kitchen/phone-inicio.webp"
-                alt={t.phone.altBack}
-                width={760}
-                height={1551}
-                loading="lazy"
-                decoding="async"
-                className="absolute -left-[42%] top-[9%] block h-auto w-[86%] -rotate-[9deg] drop-shadow-xl"
-              />
-              {/* Detalle de receta, al frente */}
-              <img
-                src="/kitchen/phone-receta.webp"
-                alt={t.phone.alt}
-                width={760}
-                height={1551}
-                fetchPriority="high"
-                decoding="async"
-                className="relative block h-auto w-full drop-shadow-2xl"
-              />
-            </ScrollReveal>
-          </div>
-        </section>
-
-        {/* Funciones */}
-        <section
-          id="funciones"
-          aria-labelledby="kitchen-features"
-          className="scroll-mt-24 border-y border-[var(--border)] bg-[var(--surface-alt)] px-4 py-16 sm:px-6 sm:py-24"
-        >
-          <div className="mx-auto max-w-6xl">
-            <ScrollReveal>
-              <h2
-                id="kitchen-features"
-                className="mb-12 max-w-2xl text-3xl font-extrabold tracking-tight sm:text-4xl"
-                style={{ textWrap: 'balance' } as React.CSSProperties}
-              >
-                {t.features.title}
-              </h2>
-            </ScrollReveal>
-            <div className="grid gap-6 sm:grid-cols-2">
-              {t.features.items.map((item, i) => {
-                const Icon = icons[item.icon]
-                return (
-                  <ScrollReveal key={item.title} delay={i * 80}>
-                    <article className="h-full rounded-2xl border border-[var(--border)] bg-[var(--surface-raised)] p-7">
-                      <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-amber-subtle)]">
-                        <Icon className="h-6 w-6 text-[var(--accent-amber)]" aria-hidden="true" />
-                      </span>
-                      <h3 className="mb-4 text-xl font-bold">{item.title}</h3>
-                      <ul className="list-disc space-y-2 pl-5 leading-relaxed text-[var(--muted)] marker:text-[var(--accent-amber)]">
-                        {item.bullets.map((b) => (
-                          <li key={b}>{b}</li>
-                        ))}
-                      </ul>
-                    </article>
-                  </ScrollReveal>
-                )
-              })}
+              <p className={styles.addresses}>
+                <span>+52 442 107 1561</span>
+                <span>contact@ayeapps.com</span>
+              </p>
+              <p className={styles.supportNote}>{t.support.note}</p>
             </div>
-          </div>
-        </section>
-
-        {/* Hecha para la cocina */}
-        <section aria-labelledby="kitchen-strip" className="px-4 py-16 sm:px-6 sm:py-24">
-          <div className="mx-auto max-w-6xl">
-            <ScrollReveal>
-              <h2 id="kitchen-strip" className="mb-10 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                {t.strip.title}
-              </h2>
-            </ScrollReveal>
-            <div className="grid gap-6 md:grid-cols-3">
-              {t.strip.items.map((item, i) => {
-                const Icon = icons[item.icon]
-                return (
-                  <ScrollReveal key={item.title} delay={i * 80}>
-                    <div className="flex h-full items-start gap-4 rounded-2xl bg-[var(--accent-amber-subtle)] p-6">
-                      <Icon className="mt-1 h-6 w-6 shrink-0 text-[var(--accent-amber)]" aria-hidden="true" />
-                      <div>
-                        <h3 className="mb-1 text-lg font-bold">{item.title}</h3>
-                        <p className="leading-relaxed text-[var(--muted)]">{item.text}</p>
-                      </div>
-                    </div>
-                  </ScrollReveal>
-                )
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* Soporte + FAQ */}
-        <section
-          id="soporte"
-          aria-labelledby="kitchen-support"
-          className="scroll-mt-24 border-t border-[var(--border)] bg-[var(--surface-alt)] px-4 py-16 sm:px-6 sm:py-24"
-        >
-          <div className="mx-auto max-w-3xl">
-            <ScrollReveal>
-              <div className="mb-16 rounded-2xl border border-[var(--accent-amber-border)] bg-[var(--surface-raised)] p-6 sm:p-10">
-                <span className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[var(--accent-amber-subtle)] text-[var(--accent-amber)]">
-                  <LifeBuoy className="h-6 w-6" aria-hidden="true" />
-                </span>
-                <h2 id="kitchen-support" className="mb-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                  {t.support.title}
-                </h2>
-                <p className="mb-8 leading-relaxed text-[var(--muted)]">{t.support.text}</p>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <a
-                    href="mailto:contact@ayeapps.com?subject=Soporte%20AyeKitchen"
-                    className={`flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--accent-amber-border)] ${focusRing}`}
-                  >
-                    <Mail className="h-5 w-5 shrink-0 text-[var(--accent-amber)]" aria-hidden="true" />
-                    <span className="min-w-0">
-                      <span className="block text-sm text-[var(--muted)]">{t.support.emailLabel}</span>
-                      <span className="block truncate font-semibold">contact@ayeapps.com</span>
-                    </span>
-                  </a>
-                  <a
-                    href="https://wa.me/524421071561"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 transition-colors hover:border-[var(--accent-amber-border)] ${focusRing}`}
-                  >
-                    <MessageCircle className="h-5 w-5 shrink-0 text-[var(--accent-amber)]" aria-hidden="true" />
-                    <span className="min-w-0">
-                      <span className="block text-sm text-[var(--muted)]">{t.support.whatsappLabel}</span>
-                      <span className="block truncate font-semibold">+52 442 107 1561</span>
-                    </span>
-                  </a>
-                </div>
-                <p className="mt-6 text-sm leading-relaxed text-[var(--muted)]">{t.support.note}</p>
-              </div>
-            </ScrollReveal>
-            <ScrollReveal>
-              <h2 id="kitchen-faq" className="mb-10 text-3xl font-extrabold tracking-tight sm:text-4xl">
-                {t.faq.title}
-              </h2>
-            </ScrollReveal>
-            <div className="space-y-3">
+            <div className={styles.faq}>
+              <h2>{t.faq.title}</h2>
               {t.faq.items.map((item) => (
-                <details
-                  key={item.q}
-                  className="group rounded-2xl border border-[var(--border)] bg-[var(--surface-raised)] px-6 py-4"
-                >
-                  <summary
-                    className={`cursor-pointer list-none rounded-lg text-lg font-semibold ${focusRing}`}
-                  >
-                    {item.q}
+                <details key={item.q} name="kitchen-faq">
+                  <summary>
+                    <span>{item.q}</span>
+                    <Plus aria-hidden="true" />
                   </summary>
-                  <p className="mt-3 leading-relaxed text-[var(--muted)]">{item.a}</p>
+                  <p>{item.a}</p>
                 </details>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Cierre */}
-        <section aria-labelledby="kitchen-closing" className="px-4 py-16 text-center sm:px-6 sm:py-24">
-          <div className="mx-auto max-w-3xl">
-            <ScrollReveal>
-              <h2
-                id="kitchen-closing"
-                className="mb-8 text-3xl font-extrabold tracking-tight sm:text-4xl"
-                style={{ textWrap: 'balance' } as React.CSSProperties}
-              >
-                {t.closing.title}
-              </h2>
-              <div className="mb-8 flex justify-center">
-                <DownloadButton lang={lang} download={t.hero.ctaDownload} />
-              </div>
-              <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-[var(--muted)]">
-                <Link
-                  href={`/${lang}/kitchen/privacy`}
-                  className={`rounded underline underline-offset-4 hover:text-[var(--foreground)] ${focusRing}`}
-                >
-                  {t.closing.privacy}
-                </Link>
-                <a
-                  href="#soporte"
-                  className={`rounded underline underline-offset-4 hover:text-[var(--foreground)] ${focusRing}`}
-                >
-                  {t.closing.support}
-                </a>
-              </nav>
-            </ScrollReveal>
-          </div>
+        <section className={styles.closing} aria-labelledby="kitchen-closing">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/kitchen/icon.png" alt="" width={112} height={112} loading="lazy" className={styles.appIcon} />
+          <h2 id="kitchen-closing" className={styles.closingTitle}>{t.closing.title}</h2>
+          <DownloadButton lang={lang} label={t.hero.ctaDownload} forceBlack />
+          <nav className={styles.closingLinks}>
+            <Link href={privacyHref}>{t.closing.privacy}</Link>
+            <a href="#soporte">{t.closing.support}</a>
+          </nav>
         </section>
       </main>
       <Footer dict={dict} lang={lang} />
