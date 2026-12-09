@@ -280,7 +280,7 @@
 .pileItem:nth-child(3) {
   transform: rotate(-2deg) translate(-1px, -7px);
 }
-.pileItem svg {
+.pileItem img {
   width: 100%;
   height: 100%;
 }
@@ -880,7 +880,7 @@
   align-content: start;
   overflow: hidden;
 }
-.mockGrid svg {
+.mockGrid img {
   width: 100%;
   height: 100%;
 }
@@ -1291,7 +1291,7 @@
   height: 10.5rem;
   margin-bottom: 1.25rem;
 }
-.fan svg {
+.fan img {
   width: 6.75rem;
   height: 9.5rem;
   border: 4px solid #fff;
@@ -1300,19 +1300,19 @@
   rotate: -10deg;
   translate: 1.25rem 0.75rem;
 }
-.fan svg:nth-child(2) {
+.fan img:nth-child(2) {
   rotate: 10deg;
   translate: 0 0.9rem;
   order: 3;
   margin-left: -1.25rem;
 }
-.fan svg:nth-child(3) {
+.fan img:nth-child(3) {
   rotate: 0deg;
   translate: 0 0;
   z-index: 1;
   order: 2;
 }
-.fan svg:nth-child(1) {
+.fan img:nth-child(1) {
   margin-right: -1.25rem;
   translate: 0 0.9rem;
 }
