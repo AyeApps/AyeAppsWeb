@@ -101,7 +101,6 @@ export default async function KitchenPage({ params }: PageProps) {
                 </a>
               </div>
               <p className={styles.addresses}>
-                <span>+52 442 107 1561</span>
                 <span>contact@ayeapps.com</span>
               </p>
               <p className={styles.supportNote}>{t.support.note}</p>
