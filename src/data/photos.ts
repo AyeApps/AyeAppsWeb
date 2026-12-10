@@ -1,4 +1,4 @@
-// Textos y datos de la landing de AyePhotos (/{lang}/photos).
+// Textos y datos de la landing de AyeSwipe, antes AyePhotos (/{lang}/swipe).
 
 /** Cuando la app esté publicada, pon aquí su dirección y el botón enlazará ahí. */
 export const appStoreUrl: string | null = null
@@ -17,7 +17,7 @@ export const screens: Record<ScreenKey, string> = {
 }
 
 export const supportEmail = 'soporte@ayeapps.com'
-export const supportHref = `mailto:${supportEmail}?subject=${encodeURIComponent('Soporte AyePhotos')}`
+export const supportHref = `mailto:${supportEmail}?subject=${encodeURIComponent('Soporte AyeSwipe')}`
 
 export type ArtKey = 'atardecer' | 'perro' | 'recibo' | 'piso' | 'pastel' | 'coche'
 
@@ -35,13 +35,13 @@ type PhotoText = { name: string; date: string; alt: string }
 
 const es = {
   meta: {
-    title: 'AyePhotos: limpia tus fotos deslizando',
+    title: 'AyeSwipe: limpia tus fotos y videos deslizando',
     description:
-      'App gratis para iPhone: desliza a la derecha para quedarte la foto, a la izquierda para mandarla a Por borrar. Nada se borra sin tu confirmación y nada sale de tu teléfono.',
+      'App gratis para iPhone: desliza a la derecha para quedarte una foto o un video, a la izquierda para mandarlo a Por borrar. Nada se borra sin tu confirmación y nada sale de tu teléfono.',
   },
   hero: {
     title: ['Desliza.', 'Quédate con lo bueno.'],
-    sub: 'Limpia tu fototeca foto por foto: a la derecha se queda, a la izquierda va a Por borrar. Pruébalo aquí mismo.',
+    sub: 'Limpia tus fotos y videos uno por uno: a la derecha se queda, a la izquierda va a Por borrar. Pruébalo aquí mismo.',
     price: 'Gratis para iPhone',
     how: 'Cómo funciona',
   },
@@ -82,11 +82,11 @@ const es = {
     steps: [
       {
         title: 'Desliza',
-        text: 'Una foto a la vez, de la más nueva a la más vieja. Derecha, se queda. Izquierda, a Por borrar. Si se te fue el dedo, toca Deshacer.',
+        text: 'Una foto o un video a la vez, de lo más nuevo a lo más viejo. Derecha, se queda. Izquierda, a Por borrar. Los videos se reproducen en la tarjeta. Si se te fue el dedo, toca Deshacer.',
       },
       {
         title: 'Revisa Por borrar',
-        text: 'Ahí esperan todas, juntas y con lo que pesan. Cambia de opinión las veces que quieras: muévelas a Se quedan o regrésalas a Revisar.',
+        text: 'Ahí esperan tus fotos y videos, juntos y con lo que pesan. Cambia de opinión las veces que quieras: muévelos a Se quedan o regrésalos a Revisar.',
       },
       {
         title: 'Borra, y confirma',
@@ -96,21 +96,21 @@ const es = {
   },
   safety: {
     title: 'Nada se borra sin querer.',
-    sub: 'Entre un deslizamiento distraído y una foto perdida hay varias puertas de regreso.',
+    sub: 'Entre un deslizamiento distraído y un recuerdo perdido hay varias puertas de regreso.',
     stops: [
-      { when: 'Deslizas a la izquierda', what: 'La foto solo cambia de lista. Sigue en tu teléfono.', back: 'Deshacer' },
-      { when: 'Está en Por borrar', what: 'Puede quedarse ahí el tiempo que quieras. Nadie la toca.', back: 'Moverla a Se quedan' },
+      { when: 'Deslizas a la izquierda', what: 'La foto o el video solo cambia de lista. Sigue en tu teléfono.', back: 'Deshacer' },
+      { when: 'Está en Por borrar', what: 'Puede quedarse ahí el tiempo que quieras. Nadie lo toca.', back: 'Moverlo a Se quedan' },
       { when: 'Tocas Borrar todas', what: 'La app te pregunta, y después te pregunta iOS.', back: 'Cancelar' },
-      { when: 'Ya la borraste', what: 'Pasa a Eliminado recientemente, en Fotos, durante 30 días.', back: 'Recuperarla' },
+      { when: 'Ya lo borraste', what: 'Pasa a Eliminado recientemente, en Fotos, durante 30 días.', back: 'Recuperarlo' },
     ],
   },
   privacy: {
     title: 'Todo se queda en tu teléfono.',
-    sub: 'AyePhotos no tiene a dónde mandar tus fotos. Tus decisiones se guardan en el mismo iPhone.',
+    sub: 'AyeSwipe no tiene a dónde mandar tus fotos ni tus videos. Tus decisiones se guardan en el mismo iPhone.',
     gone: ['Cuentas', 'Servidor', 'Analítica'],
     goneStamp: 'Fuera',
-    stays: 'Tus fotos',
-    staysText: 'Se quedan en tu iPhone. Las ves tú y nadie más.',
+    stays: 'Tus fotos y videos',
+    staysText: 'Se quedan en tu iPhone. Los ves tú y nadie más.',
     link: 'Leer la política de privacidad',
   },
   support: {
@@ -120,18 +120,19 @@ const es = {
     note: 'Si ya tienes la app, ve a Ajustes y toca Contactar soporte: el correo sale con los datos técnicos puestos y puedes revisarlos antes de enviar.',
     faqLabel: 'Preguntas frecuentes',
     faq: [
-      { q: '¿Se borra algo al deslizar?', a: 'No. Deslizar a la izquierda solo manda la foto a la lista Por borrar. Se borra únicamente desde esa lista, cuando tú lo confirmas.' },
-      { q: '¿Cómo recupero una foto borrada?', a: 'Abre la app Fotos, entra a Eliminado recientemente, elige la foto y toca Recuperar. Tienes 30 días.' },
-      { q: '¿Por qué no veo todas mis fotos?', a: 'Probablemente le diste a la app acceso limitado. Se cambia en Ajustes del iPhone, AyePhotos, Fotos. Además, esta versión solo muestra fotos, no videos.' },
-      { q: '¿Suben mis fotos a algún lado?', a: 'No. La app no tiene cuentas, servidor ni analítica. Si una foto vive en iCloud, tu iPhone la descarga de tu propia cuenta para mostrártela.' },
-      { q: '¿Cómo deshago?', a: 'En Revisar, toca Deshacer para regresar el último deslizamiento. Si ya pasó tiempo, busca la foto en Se quedan o en Por borrar y muévela.' },
-      { q: '¿Por qué el espacio no se libera de inmediato?', a: 'Porque las fotos borradas siguen en Eliminado recientemente hasta 30 días. Si quieres el espacio ya, vacía ese álbum en Fotos.' },
-      { q: '¿Cuánto cuesta?', a: 'Nada. AyePhotos es gratis.' },
+      { q: '¿Se borra algo al deslizar?', a: 'No. Deslizar a la izquierda solo manda la foto o el video a la lista Por borrar. Se borra únicamente desde esa lista, cuando tú lo confirmas.' },
+      { q: '¿Cómo recupero una foto o un video borrado?', a: 'Abre la app Fotos, entra a Eliminado recientemente, elige la foto o el video y toca Recuperar. Tienes 30 días.' },
+      { q: '¿Por qué no veo todas mis fotos y videos?', a: 'Probablemente le diste a la app acceso limitado. Se cambia en Ajustes del iPhone, AyeSwipe, Fotos.' },
+      { q: '¿Cómo se ven los videos?', a: 'Se reproducen en la misma tarjeta y empiezan sin sonido. Si prefieres que no arranquen solos, apaga la reproducción automática en Ajustes, dentro de la app.' },
+      { q: '¿Suben mis fotos o videos a algún lado?', a: 'No. La app no tiene cuentas, servidor ni analítica. Si una foto o un video vive en iCloud, tu iPhone lo descarga de tu propia cuenta para mostrártelo.' },
+      { q: '¿Cómo deshago?', a: 'En Revisar, toca Deshacer para regresar el último deslizamiento. Si ya pasó tiempo, búscalo en Se quedan o en Por borrar y muévelo.' },
+      { q: '¿Por qué el espacio no se libera de inmediato?', a: 'Porque las fotos y videos borrados siguen en Eliminado recientemente hasta 30 días. Si quieres el espacio ya, vacía ese álbum en Fotos.' },
+      { q: '¿Cuánto cuesta?', a: 'Nada. AyeSwipe es gratis.' },
     ],
   },
   closing: {
-    title: 'Hazle lugar a las fotos que vienen.',
-    sub: 'AyePhotos es gratis, está en español y es para iPhone.',
+    title: 'Hazle lugar a los recuerdos que vienen.',
+    sub: 'AyeSwipe es gratis, está en español e inglés y es para iPhone.',
     soon: 'Próximamente en la App Store',
     download: 'Descargar en el App Store',
     privacy: 'Política de privacidad',
@@ -174,13 +175,13 @@ type Copy = typeof es
 
 const en: Copy = {
   meta: {
-    title: 'AyePhotos: clean up your photos by swiping',
+    title: 'AyeSwipe: clean up your photos and videos by swiping',
     description:
-      'Free iPhone app: swipe right to keep a photo, left to send it to the delete pile. Nothing is deleted until you confirm, and nothing leaves your phone.',
+      'Free iPhone app: swipe right to keep a photo or video, left to send it to the delete pile. Nothing is deleted until you confirm, and nothing leaves your phone.',
   },
   hero: {
     title: ['Swipe.', 'Keep the good ones.'],
-    sub: 'Clean up your photo library one picture at a time: right to keep, left for the delete pile. Try it right here.',
+    sub: 'Clean up your photos and videos one at a time: right to keep, left for the delete pile. Try it right here.',
     price: 'Free for iPhone',
     how: 'How it works',
   },
@@ -221,11 +222,11 @@ const en: Copy = {
     steps: [
       {
         title: 'Swipe',
-        text: 'One photo at a time, newest first. Right keeps it. Left sends it to the delete pile. Slipped? Tap Undo.',
+        text: 'One photo or video at a time, newest first. Right keeps it. Left sends it to the delete pile. Videos play right on the card. Slipped? Tap Undo.',
       },
       {
         title: 'Check the pile',
-        text: 'They all wait there, together, with their size. Change your mind as often as you like: move them to Kept or back to Review.',
+        text: 'Your photos and videos all wait there, together, with their size. Change your mind as often as you like: move them to Kept or back to Review.',
       },
       {
         title: 'Delete, and confirm',
@@ -235,9 +236,9 @@ const en: Copy = {
   },
   safety: {
     title: 'Nothing gets deleted by accident.',
-    sub: 'Between a careless swipe and a lost photo there are several ways back.',
+    sub: 'Between a careless swipe and a lost memory there are several ways back.',
     stops: [
-      { when: 'You swipe left', what: 'The photo only changes lists. It’s still on your phone.', back: 'Undo' },
+      { when: 'You swipe left', what: 'The photo or video only changes lists. It’s still on your phone.', back: 'Undo' },
       { when: 'It’s in the delete pile', what: 'It can sit there as long as you like. Nobody touches it.', back: 'Move it to Kept' },
       { when: 'You tap Delete all', what: 'The app asks you, and then iOS asks you.', back: 'Cancel' },
       { when: 'You deleted it', what: 'It goes to Recently Deleted, in Photos, for 30 days.', back: 'Recover it' },
@@ -245,10 +246,10 @@ const en: Copy = {
   },
   privacy: {
     title: 'It all stays on your phone.',
-    sub: 'AyePhotos has nowhere to send your photos. Your choices are saved on the same iPhone.',
+    sub: 'AyeSwipe has nowhere to send your photos or videos. Your choices are saved on the same iPhone.',
     gone: ['Accounts', 'Server', 'Analytics'],
     goneStamp: 'Gone',
-    stays: 'Your photos',
+    stays: 'Your photos and videos',
     staysText: 'They stay on your iPhone. You see them, nobody else.',
     link: 'Read the privacy policy',
   },
@@ -259,18 +260,19 @@ const en: Copy = {
     note: 'If you already have the app, go to Settings and tap Contact support: the email comes with the technical details filled in, and you can check them before sending.',
     faqLabel: 'Frequently asked questions',
     faq: [
-      { q: 'Does swiping delete anything?', a: 'No. Swiping left only sends the photo to the delete pile. Photos are deleted from that list only, when you confirm.' },
-      { q: 'How do I recover a deleted photo?', a: 'Open the Photos app, go to Recently Deleted, pick the photo and tap Recover. You have 30 days.' },
-      { q: 'Why can’t I see all my photos?', a: 'You probably gave the app limited access. Change it in iPhone Settings, AyePhotos, Photos. Also, this version shows photos only, not videos.' },
-      { q: 'Are my photos uploaded anywhere?', a: 'No. The app has no accounts, server or analytics. If a photo lives in iCloud, your iPhone downloads it from your own account to show it to you.' },
-      { q: 'How do I undo?', a: 'In Review, tap Undo to bring back the last swipe. If it’s been a while, find the photo in Kept or in the delete pile and move it.' },
-      { q: 'Why isn’t the space freed right away?', a: 'Deleted photos stay in Recently Deleted for up to 30 days. If you want the space now, empty that album in Photos.' },
-      { q: 'How much does it cost?', a: 'Nothing. AyePhotos is free.' },
+      { q: 'Does swiping delete anything?', a: 'No. Swiping left only sends the photo or video to the delete pile. Things are deleted from that list only, when you confirm.' },
+      { q: 'How do I recover a deleted photo or video?', a: 'Open the Photos app, go to Recently Deleted, pick the photo or video and tap Recover. You have 30 days.' },
+      { q: 'Why can’t I see all my photos and videos?', a: 'You probably gave the app limited access. Change it in iPhone Settings, AyeSwipe, Photos.' },
+      { q: 'How do videos work?', a: 'They play right on the card and start with the sound off. If you’d rather they didn’t start on their own, turn off autoplay in the app’s Settings.' },
+      { q: 'Are my photos or videos uploaded anywhere?', a: 'No. The app has no accounts, server or analytics. If a photo or video lives in iCloud, your iPhone downloads it from your own account to show it to you.' },
+      { q: 'How do I undo?', a: 'In Review, tap Undo to bring back the last swipe. If it’s been a while, find it in Kept or in the delete pile and move it.' },
+      { q: 'Why isn’t the space freed right away?', a: 'Deleted photos and videos stay in Recently Deleted for up to 30 days. If you want the space now, empty that album in Photos.' },
+      { q: 'How much does it cost?', a: 'Nothing. AyeSwipe is free.' },
     ],
   },
   closing: {
-    title: 'Make room for the next photos.',
-    sub: 'AyePhotos is free, made for iPhone, and the app is in Spanish.',
+    title: 'Make room for the next memories.',
+    sub: 'AyeSwipe is free, made for iPhone, and available in English and Spanish.',
     soon: 'Coming soon to the App Store',
     download: 'Download on the App Store',
     privacy: 'Privacy policy',

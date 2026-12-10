@@ -91,25 +91,25 @@ export const PROJECTS: Project[] = [
   {
     id: 'ayephotos',
     slug: 'ayephotos',
-    title: 'AyePhotos',
+    title: 'AyeSwipe',
     category: 'product',
     categoryLabel: { es: 'App iOS · Todo en el teléfono', en: 'iOS App · Fully on-device' },
     tagline: {
-      es: 'Limpia la fototeca deslizando: a la derecha se queda, a la izquierda va a Por borrar. Nada se borra sin confirmar y las fotos nunca salen del teléfono.',
-      en: 'Clean your photo library by swiping: right keeps it, left sends it to the delete pile. Nothing is deleted without confirmation and photos never leave the phone.',
+      es: 'Limpia fotos y videos deslizando: a la derecha se queda, a la izquierda va a Por borrar. Nada se borra sin confirmar y nada sale del teléfono.',
+      en: 'Clean up photos and videos by swiping: right keeps it, left sends it to the delete pile. Nothing is deleted without confirmation and nothing leaves the phone.',
     },
     description: {
-      es: 'App nativa de iPhone para limpiar la fototeca en ratitos. Cada foto se decide con un gesto, se puede deshacer y lo marcado espera en una lista antes de borrarse con confirmación. Muestra cuánto espacio se ha liberado. Sin cuentas, sin servidor y sin analítica.',
-      en: 'Native iPhone app to clean up your photo library a little at a time. Each photo is decided with a swipe, can be undone, and marked photos wait in a list until you confirm deletion. It shows how much space you have freed. No accounts, no server, no analytics.',
+      es: 'App nativa de iPhone, en español e inglés, para limpiar la fototeca en ratitos. Cada foto o video se decide con un gesto, se puede deshacer y lo marcado espera en una lista antes de borrarse con confirmación. Muestra cuánto espacio se ha liberado. Sin cuentas, sin servidor y sin analítica.',
+      en: 'Native iPhone app, in English and Spanish, to clean up your photo library a little at a time. Each photo or video is decided with a swipe, can be undone, and marked items wait in a list until you confirm deletion. It shows how much space you have freed. No accounts, no server, no analytics.',
     },
     highlights: {
       es: [
-        'Deslizar para decidir, con deshacer',
+        'Deslizar fotos y videos para decidir, con deshacer',
         'Nada se borra sin confirmación y hay 30 días para recuperar',
         'Todo se queda en el teléfono: sin cuentas ni analítica',
       ],
       en: [
-        'Swipe to decide, with undo',
+        'Swipe through photos and videos, with undo',
         'Nothing is deleted without confirmation, with 30 days to recover',
         'Everything stays on the phone: no accounts or analytics',
       ],
@@ -118,7 +118,7 @@ export const PROJECTS: Project[] = [
     year: '2026',
     role: { es: 'Diseño de producto e iOS', en: 'Product design and iOS' },
     mockupType: 'mobile',
-    internalPath: '/photos',
+    internalPath: '/swipe',
   },
   {
     id: 'ayetasks',

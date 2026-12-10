@@ -614,8 +614,8 @@ function PhotosSkeleton({ lang }: { lang: 'es' | 'en' }) {
     <>
       <span className="sr-only">
         {lang === 'es'
-          ? 'Ilustración de AyePhotos en un iPhone: una foto deslizándose hacia Se queda.'
-          : 'Illustration of AyePhotos on an iPhone: a photo being swiped to keep.'}
+          ? 'Ilustración de AyeSwipe en un iPhone: una foto deslizándose hacia Se queda.'
+          : 'Illustration of AyeSwipe on an iPhone: a photo being swiped to keep.'}
       </span>
       <div aria-hidden="true" className="relative h-[302px] overflow-hidden rounded-lg sm:h-[334px]">
         {/* iPhone que asoma desde abajo */}

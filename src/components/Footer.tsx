@@ -41,10 +41,10 @@ export default function Footer({ dict, lang }: { dict: Dict; lang: string }) {
       internal: true,
     },
     {
-      name: 'AyePhotos',
-      desc: lang === 'es' ? 'Limpia tus fotos deslizando' : 'Clean your photos by swiping',
+      name: 'AyeSwipe',
+      desc: lang === 'es' ? 'Limpia fotos y videos deslizando' : 'Swipe to clean photos and videos',
       tag: lang === 'es' ? 'Fotos' : 'Photos',
-      url: `/${lang}/photos`,
+      url: `/${lang}/swipe`,
       internal: true,
     },
     {
